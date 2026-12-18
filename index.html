@@ -79,7 +79,7 @@ h1,h2,.card h3{font-family:'Quicksand','Nunito',sans-serif;letter-spacing:.01em}
 <div class="controls">
 <input class="search" id="search" type="search" placeholder="Search" aria-label="Search coloring packs">
 <div class="chips">
-<button class="chip theme-chip active" data-filter="all">All</button><button class="chip theme-chip" data-filter="holidays">Holidays</button>
+<button class="chip theme-chip active" data-filter="trending">Trending</button><button class="chip theme-chip" data-filter="holidays">Holidays</button>
 <button class="chip theme-chip" data-filter="animals">Animals</button>
 <button class="chip theme-chip" data-filter="food">Food</button>
 <button class="chip theme-chip" data-filter="plants">Plants</button>
@@ -118,7 +118,7 @@ h1,h2,.card h3{font-family:'Quicksand','Nunito',sans-serif;letter-spacing:.01em}
 <script>
 var cards=[].slice.call(document.querySelectorAll('.card'));
 var search=document.getElementById('search'),empty=document.getElementById('empty'),subBox=document.getElementById('subchips');
-var filter='all',sub='all';
+var filter='trending',sub='all';
 var SUBS={holidays:[['all','All'],['christmas','Christmas'],['newyear','New Year'],['winter','Winter'],['spring','Spring']],
 animals:[['all','All'],['ocean','Ocean'],['farm','Farm'],['woodland','Woodland'],['safari','Safari'],['pets','Pets'],['cozy','Cozy']],
 food:[['all','All'],['food','Food'],['desserts','Desserts'],['fruits','Fruits']],
@@ -133,12 +133,14 @@ function renderSubs(){
     subBox.appendChild(b);
   });
 }
+var TRENDING={christmas:0,cozy:1,newyear:2,winter:3,ocean:4,pets:5,safari:6,woodland:7,farm:8,desserts:9,food:10,fruits:11,flower:12,spring:13};
 function apply(){
   var q=search.value.trim().toLowerCase(),shown=0;
-  cards.forEach(function(c){
-    var ok=(filter==='all'||c.dataset.category===filter)
+  cards.forEach(function(c,i){
+    var ok=(filter==='trending'||c.dataset.category===filter)
       &&(sub==='all'||c.dataset.sub===sub)
       &&(!q||c.dataset.name.indexOf(q)>-1);
+    c.style.order=(filter==='trending'?((TRENDING[c.dataset.sub]!==undefined?TRENDING[c.dataset.sub]:99)*100+i):i);
     c.style.display=ok?'':'none'; if(ok)shown++;
   });
   empty.style.display=shown?'none':'block';
