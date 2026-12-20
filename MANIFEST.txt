@@ -1,7 +1,33 @@
-Google Images SEO V1.0 first-batch deploy package 2026-12-21
-Images: 100 (800x1132 JPG, max 117.8 KB, total 8.11 MB) -> images/coloring-pages/
-Landing pages updated (gallery + exact Alt): christmas-coloring-pages, christmas-vol6-coloring-pages, new-year-coloring-pages, valentines-vol1-coloring-pages, ocean-animals-coloring-pages, farm-animals-coloring-pages, pets-coloring-pages, food-coloring-pages, desserts-coloring-pages, flower-coloring-pages
-New: image-sitemap.xml (10 URLs x 10 image:loc, no image:title)
-Updated: sitemap.xml (lastmod 2026-12-21 for the 10 pages), robots.txt (Allow: / + both sitemaps)
-Old image URLs preserved: no files deleted or renamed; homepage/modal/previews/thumbs/covers/PDFs untouched.
-Not deployed yet. After deploy: verify 100 image URLs HTTP 200, 10 pages, Alt match, canonical, image sitemap, GSC+Bing submit.
+Google Images SEO V1.0 remaining 23 packs deploy (2026-12-21)
+230 images -> images/coloring-pages/ (800x1132, max 119.9 KB, total 20.07 MB)
+23 landing pages with 10-image gallery each (lazy load, Alt verbatim from remaining Excel)
+image-sitemap.xml: 33 pages x 10 = 330 images (first 100 + remaining 230), no image:title
+sitemap.xml: 23 landing lastmod -> 2026-12-21
+robots.txt unchanged (Allow: /, both sitemaps)
+Vehicles landing gallery only; homepage/display logic untouched (not in package)
+Old URLs preserved: additive images + overwrite 23 landing/sitemaps/robots only
+
+Pages:
+- https://cactuscraft.art/christmas-vol2-coloring-pages/ (Christmas Vol.2)
+- https://cactuscraft.art/christmas-vol3-coloring-pages/ (Christmas Vol.3)
+- https://cactuscraft.art/christmas-vol4-coloring-pages/ (Christmas Vol.4)
+- https://cactuscraft.art/christmas-vol5-coloring-pages/ (Christmas Vol.5)
+- https://cactuscraft.art/new-year-vol2-coloring-pages/ (New Year Vol.2)
+- https://cactuscraft.art/new-year-vol3-coloring-pages/ (New Year Vol.3)
+- https://cactuscraft.art/new-year-vol4-coloring-pages/ (New Year Vol.4)
+- https://cactuscraft.art/new-year-vol5-coloring-pages/ (New Year Vol.5)
+- https://cactuscraft.art/new-year-vol6-coloring-pages/ (New Year Vol.6)
+- https://cactuscraft.art/new-year-vol7-coloring-pages/ (New Year Vol.7)
+- https://cactuscraft.art/new-year-vol8-coloring-pages/ (New Year Vol.8)
+- https://cactuscraft.art/new-year-vol9-coloring-pages/ (New Year Vol.9)
+- https://cactuscraft.art/new-year-vol10-coloring-pages/ (New Year Vol.10)
+- https://cactuscraft.art/valentines-vol2-coloring-pages/ (Valentine's Vol.2 Garden Tea Party)
+- https://cactuscraft.art/valentines-vol3-coloring-pages/ (Valentine's Vol.3 Sweet Bakery)
+- https://cactuscraft.art/valentines-vol4-coloring-pages/ (Valentine's Vol.4 Friendship Game Day)
+- https://cactuscraft.art/valentines-vol5-coloring-pages/ (Valentine's Vol.5 Lakeside Picnic and Serenade)
+- https://cactuscraft.art/fruits-coloring-pages/ (Fruits)
+- https://cactuscraft.art/safari-animals-coloring-pages/ (Safari Animals)
+- https://cactuscraft.art/spring-coloring-pages/ (Spring)
+- https://cactuscraft.art/vehicles-coloring-pages/ (Vehicles)
+- https://cactuscraft.art/winter-coloring-pages/ (Winter)
+- https://cactuscraft.art/woodland-animals-coloring-pages/ (Woodland Animals)
