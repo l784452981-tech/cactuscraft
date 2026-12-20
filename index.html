@@ -180,15 +180,15 @@ renderSubs();apply();
 .modal-box{max-width:760px;margin:0 auto;background:#FAF3E7;border-radius:20px;padding:22px 20px 26px;position:relative;text-align:center}
 .modal-box h2{font-size:20px;text-align:center}
 .modal-box .sub{text-align:center;color:#8a8178;font-size:13px;margin:4px 0 16px}
-.modal-close{position:absolute;top:10px;right:14px;border:none;background:none;font-size:26px;color:#8a8178;cursor:pointer;line-height:1}
+.modal-close{position:absolute;top:8px;right:8px;width:44px;height:44px;border:none;background:#fff;border-radius:999px;font-size:26px;color:#8a8178;cursor:pointer;line-height:1;display:grid;place-items:center;z-index:2;box-shadow:0 1px 6px rgba(58,54,50,.12)}
 .modal-grid{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
 @media(min-width:640px){.modal .modal-grid img{flex-basis:calc((100% - 40px)/5)}}
 .modal-grid img{flex:0 1 calc((100% - 20px)/3);min-width:0;width:100%;aspect-ratio:3/4;object-fit:contain;background:#fff;border-radius:10px;display:block}
-.modal-dl{display:block;text-align:center;margin:20px auto 0;background:#7FA88C;color:#fff;font-weight:600;font-size:15px;padding:12px 28px;border-radius:999px;text-decoration:none;width:fit-content}
+.modal-dl-top{margin:0 auto 16px}.modal-dl{display:block;text-align:center;margin:20px auto 0;background:#7FA88C;color:#fff;font-weight:600;font-size:15px;padding:12px 28px;border-radius:999px;text-decoration:none;width:fit-content}
 </style>
 <div class="modal" id="modal" role="dialog" aria-modal="true"><div class="modal-box">
 <button class="modal-close" id="modalClose" aria-label="Close">&times;</button>
-<h2 id="modalTitle"></h2><p class="sub" id="modalSub"></p>
+<h2 id="modalTitle"></h2><p class="sub" id="modalSub"></p><a class="modal-dl modal-dl-top" id="modalDlTop" href="#" data-pack-name="">Free PDF Download</a>
 <div class="modal-grid" id="modalGrid"></div>
 <a class="modal-dl" id="modalDl" href="#" data-pack-name="">Free PDF Download</a>
 </div></div><!--/MODAL-->
@@ -198,7 +198,7 @@ function openPack(slug){var p=PACKS[slug];if(!p)return;
  document.getElementById('modalTitle').textContent=p.title;
  document.getElementById('modalSub').textContent=p.pages.length+' coloring pages \u00b7 free PDF';
  document.getElementById('modalGrid').innerHTML=p.pages.map(function(s){return '<img src="'+s+'" loading="lazy" alt="">'}).join('');
- var dl=document.getElementById('modalDl');dl.href=p.link;dl.dataset.packName=p.title;
+ var dl=document.getElementById('modalDl');dl.href=p.link;dl.dataset.packName=p.title;var dt=document.getElementById('modalDlTop');dt.href=p.link;dt.dataset.packName=p.title;
  modal.classList.add('open');document.body.style.overflow='hidden';}
 function closePack(){modal.classList.remove('open');document.body.style.overflow='';}
 document.querySelectorAll('.thumb[data-pack]').forEach(function(b){b.addEventListener('click',function(){openPack(b.dataset.pack)})});
