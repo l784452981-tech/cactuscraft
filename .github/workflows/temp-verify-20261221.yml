@@ -1,0 +1,40 @@
+name: temp-verify-20261221
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/temp-verify-20261221.yml']
+permissions:
+  contents: write
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check sitemap landing pages return 200
+        run: |
+          python3 - <<'PY'
+          import re, urllib.request, sys, time
+          sm=urllib.request.urlopen('https://cactuscraft.art/sitemap.xml').read().decode()
+          urls=re.findall(r'<loc>([^<]+)</loc>', sm)
+          landing=[u for u in urls if u.rstrip('/')!='https://cactuscraft.art']
+          print('sitemap urls', len(urls), 'landing', len(landing))
+          bad=[]
+          for u in landing:
+              try:
+                  code=urllib.request.urlopen(urllib.request.Request(u, method='GET')).status
+              except Exception as e:
+                  code=getattr(e,'code',str(e))
+              print(code, u)
+              if code!=200: bad.append((code,u))
+          print('RESULT landing', len(landing), 'bad', bad)
+          sys.exit(1 if bad or len(landing)!=33 else 0)
+          PY
+      - name: Remove temporary workflow
+        if: always()
+        run: |
+          rm -f .github/workflows/temp-verify-20261221.yml
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Remove temporary verify workflow" || true
+          git push || true
