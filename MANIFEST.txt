@@ -1,0 +1,7 @@
+Google Images SEO V1.0 first-batch deploy package 2026-12-21
+Images: 100 (800x1132 JPG, max 117.8 KB, total 8.11 MB) -> images/coloring-pages/
+Landing pages updated (gallery + exact Alt): christmas-coloring-pages, christmas-vol6-coloring-pages, new-year-coloring-pages, valentines-vol1-coloring-pages, ocean-animals-coloring-pages, farm-animals-coloring-pages, pets-coloring-pages, food-coloring-pages, desserts-coloring-pages, flower-coloring-pages
+New: image-sitemap.xml (10 URLs x 10 image:loc, no image:title)
+Updated: sitemap.xml (lastmod 2026-12-21 for the 10 pages), robots.txt (Allow: / + both sitemaps)
+Old image URLs preserved: no files deleted or renamed; homepage/modal/previews/thumbs/covers/PDFs untouched.
+Not deployed yet. After deploy: verify 100 image URLs HTTP 200, 10 pages, Alt match, canonical, image sitemap, GSC+Bing submit.

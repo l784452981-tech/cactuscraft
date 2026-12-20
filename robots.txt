@@ -1,3 +1,4 @@
 User-agent: *
 Allow: /
 Sitemap: https://cactuscraft.art/sitemap.xml
+Sitemap: https://cactuscraft.art/image-sitemap.xml
