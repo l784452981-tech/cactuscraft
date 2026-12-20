@@ -1,5 +1,6 @@
 name: cover-v2-deploy
 on:
+  workflow_dispatch:
   push:
     branches: [main]
     paths: ['cactuscraft-cover-v2-deploy.zip']
@@ -16,7 +17,7 @@ jobs:
           unzip -o cactuscraft-cover-v2-deploy.zip
           rm -f cactuscraft-cover-v2-deploy.zip .github/workflows/cover-v2-deploy.yml
           rm -rf __MACOSX
-          find . -path ./.git -prune -o -name .DS_Store -print -delete
+          find . -name .DS_Store -not -path './.git/*' -delete || true
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A
