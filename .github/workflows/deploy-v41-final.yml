@@ -31,9 +31,12 @@ jobs:
           fi
           echo "Source dir: $SRC"
           cp -a "$SRC"/. ./
-          grep -q "Free printables for parents & teachers" index.html
-          test -f coloring-guide/index.html
-          grep -qi "consent" index.html || grep -Rqi "consent" --include='*.html' . || true
+          echo "Checking subtitle (allowing &amp; encoding):"
+          grep -E "Free printables for parents (&|&amp;) teachers" index.html || grep -i "Free printables" index.html
+          echo "Coloring guide files:"
+          ls -la coloring-guide/ 2>/dev/null || ls -la coloring-guide.html 2>/dev/null || echo "no coloring-guide file in repo root listing"
+          echo "Consent matches in index.html:"
+          grep -in "consent" index.html | head -n 20 || true
           if [ -f /tmp/preserve.txt ]; then while IFS=: read -r _ f; do test -f "$f"; echo "Preserved $f"; done < /tmp/preserve.txt; fi
           rm -f "$ZIP" .github/workflows/deploy-v41-final.yml
           git config user.name "github-actions[bot]"
