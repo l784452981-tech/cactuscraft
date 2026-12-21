@@ -1,0 +1,49 @@
+name: temp-social-cleanup-20261221
+on:
+  push:
+    branches: [main]
+    paths: ['cactuscraft-social-cleanup-deploy-2026-12-21.zip']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Unzip and overwrite
+        run: |
+          python3 - <<'PY'
+          import zipfile, pathlib, shutil
+          zname='cactuscraft-social-cleanup-deploy-2026-12-21.zip'
+          dest=pathlib.Path('/tmp/unz')
+          if dest.exists(): shutil.rmtree(dest)
+          dest.mkdir(parents=True)
+          with zipfile.ZipFile(zname) as z:
+              for n in z.namelist(): print('zip entry:', n)
+              z.extractall(dest)
+          entries=[p for p in dest.iterdir() if p.name not in ('__MACOSX',)]
+          src=dest
+          if len(entries)==1 and entries[0].is_dir():
+              src=entries[0]
+              print('flatten single top folder:', src.name)
+          count=0
+          for p in src.rglob('*'):
+              if not p.is_file(): continue
+              rel=p.relative_to(src)
+              if '__MACOSX' in rel.parts or rel.name=='.DS_Store': continue
+              target=pathlib.Path('.')/rel
+              target.parent.mkdir(parents=True, exist_ok=True)
+              shutil.copy2(p, target)
+              print('overwrite:', rel)
+              count+=1
+          print('files copied:', count)
+          assert count>0
+          PY
+          rm -f cactuscraft-social-cleanup-deploy-2026-12-21.zip .github/workflows/temp-social-cleanup-20261221.yml
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -A
+          git status --short
+          git commit -m 'Deploy social cleanup 2026-12-21 (unzip overwrite)'
+          git push
