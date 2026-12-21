@@ -1,0 +1,50 @@
+name: temp-adsense-fix-20261221
+on:
+  push:
+    branches: [main]
+    paths: ['cactuscraft-adsense-fix-deploy-2026-12-21.zip']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Unzip and overwrite
+        run: |
+          python3 - <<'PY'
+          import zipfile, os, shutil, pathlib
+          zname='cactuscraft-adsense-fix-deploy-2026-12-21.zip'
+          dest=pathlib.Path('/tmp/deploy')
+          if dest.exists(): shutil.rmtree(dest)
+          dest.mkdir(parents=True)
+          with zipfile.ZipFile(zname) as z:
+              for n in z.namelist(): print('ZIP:', n)
+              z.extractall(dest)
+          entries=[p for p in dest.iterdir() if p.name not in ('__MACOSX','.DS_Store')]
+          src=dest
+          if len(entries)==1 and entries[0].is_dir():
+              src=entries[0]
+              print('Flattening single root:', src.name)
+          count=0
+          for p in src.rglob('*'):
+              if not p.is_file(): continue
+              rel=p.relative_to(src)
+              if rel.parts[0] in ('__MACOSX','.github','.git') or rel.name in ('.DS_Store',zname): continue
+              target=pathlib.Path.cwd()/rel
+              target.parent.mkdir(parents=True, exist_ok=True)
+              shutil.copy2(p,target)
+              print('OVERWRITE:', rel)
+              count+=1
+          print('Files copied:', count)
+          assert count>0
+          PY
+          rm -f cactuscraft-adsense-fix-deploy-2026-12-21.zip
+          rm -f .github/workflows/temp-adsense-fix-20261221.yml
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -A
+          git status --short
+          git commit -m 'Deploy AdSense fix 2026-12-21 (unzip overwrite)'
+          git push
