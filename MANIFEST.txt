@@ -1,33 +1,34 @@
-Google Images SEO V1.0 remaining 23 packs deploy (2026-12-21)
-230 images -> images/coloring-pages/ (800x1132, max 119.9 KB, total 20.07 MB)
-23 landing pages with 10-image gallery each (lazy load, Alt verbatim from remaining Excel)
-image-sitemap.xml: 33 pages x 10 = 330 images (first 100 + remaining 230), no image:title
-sitemap.xml: 23 landing lastmod -> 2026-12-21
-robots.txt unchanged (Allow: /, both sitemaps)
-Vehicles landing gallery only; homepage/display logic untouched (not in package)
-Old URLs preserved: additive images + overwrite 23 landing/sitemaps/robots only
-
-Pages:
-- https://cactuscraft.art/christmas-vol2-coloring-pages/ (Christmas Vol.2)
-- https://cactuscraft.art/christmas-vol3-coloring-pages/ (Christmas Vol.3)
-- https://cactuscraft.art/christmas-vol4-coloring-pages/ (Christmas Vol.4)
-- https://cactuscraft.art/christmas-vol5-coloring-pages/ (Christmas Vol.5)
-- https://cactuscraft.art/new-year-vol2-coloring-pages/ (New Year Vol.2)
-- https://cactuscraft.art/new-year-vol3-coloring-pages/ (New Year Vol.3)
-- https://cactuscraft.art/new-year-vol4-coloring-pages/ (New Year Vol.4)
-- https://cactuscraft.art/new-year-vol5-coloring-pages/ (New Year Vol.5)
-- https://cactuscraft.art/new-year-vol6-coloring-pages/ (New Year Vol.6)
-- https://cactuscraft.art/new-year-vol7-coloring-pages/ (New Year Vol.7)
-- https://cactuscraft.art/new-year-vol8-coloring-pages/ (New Year Vol.8)
-- https://cactuscraft.art/new-year-vol9-coloring-pages/ (New Year Vol.9)
-- https://cactuscraft.art/new-year-vol10-coloring-pages/ (New Year Vol.10)
-- https://cactuscraft.art/valentines-vol2-coloring-pages/ (Valentine's Vol.2 Garden Tea Party)
-- https://cactuscraft.art/valentines-vol3-coloring-pages/ (Valentine's Vol.3 Sweet Bakery)
-- https://cactuscraft.art/valentines-vol4-coloring-pages/ (Valentine's Vol.4 Friendship Game Day)
-- https://cactuscraft.art/valentines-vol5-coloring-pages/ (Valentine's Vol.5 Lakeside Picnic and Serenade)
-- https://cactuscraft.art/fruits-coloring-pages/ (Fruits)
-- https://cactuscraft.art/safari-animals-coloring-pages/ (Safari Animals)
-- https://cactuscraft.art/spring-coloring-pages/ (Spring)
-- https://cactuscraft.art/vehicles-coloring-pages/ (Vehicles)
-- https://cactuscraft.art/winter-coloring-pages/ (Winter)
-- https://cactuscraft.art/woodland-animals-coloring-pages/ (Woodland Animals)
+AdSense fix deploy 2026-12-21: homepage intro+parent guide, 33 landing pages thickened, privacy COPPA/ad update, sitemap. No ad code, no Auto Ads.
+christmas-coloring-pages 164->236 words
+christmas-vol2-coloring-pages 140->207 words
+christmas-vol3-coloring-pages 130->202 words
+christmas-vol4-coloring-pages 129->197 words
+christmas-vol5-coloring-pages 134->199 words
+christmas-vol6-coloring-pages 140->203 words
+desserts-coloring-pages 115->179 words
+farm-animals-coloring-pages 133->196 words
+flower-coloring-pages 102->169 words
+food-coloring-pages 112->175 words
+fruits-coloring-pages 105->168 words
+new-year-coloring-pages 146->210 words
+new-year-vol10-coloring-pages 135->200 words
+new-year-vol2-coloring-pages 133->201 words
+new-year-vol3-coloring-pages 127->190 words
+new-year-vol4-coloring-pages 132->195 words
+new-year-vol5-coloring-pages 131->193 words
+new-year-vol6-coloring-pages 135->198 words
+new-year-vol7-coloring-pages 129->193 words
+new-year-vol8-coloring-pages 131->193 words
+new-year-vol9-coloring-pages 129->191 words
+ocean-animals-coloring-pages 131->195 words
+pets-coloring-pages 137->201 words
+safari-animals-coloring-pages 121->185 words
+spring-coloring-pages 103->163 words
+valentines-vol1-coloring-pages 137->197 words
+valentines-vol2-coloring-pages 119->171 words
+valentines-vol3-coloring-pages 116->174 words
+valentines-vol4-coloring-pages 127->189 words
+valentines-vol5-coloring-pages 121->178 words
+vehicles-coloring-pages 90->155 words
+winter-coloring-pages 104->168 words
+woodland-animals-coloring-pages 120->177 words
