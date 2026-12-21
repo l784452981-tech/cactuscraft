@@ -33,12 +33,12 @@ document.addEventListener('click',function(e){var a=e.target.closest('a[href*="d
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;background:#FAF3E7;color:#3A3632}
-.wrap{max-width:1100px;margin:0 auto;padding:28px 20px 48px}
+.wrap{max-width:1100px;margin:0 auto;padding:18px 20px 48px}
 header{text-align:center}
 header img.logo{width:84px;height:84px;object-fit:contain;display:block;margin:0 auto;background:transparent}
-h1{font-size:26px;font-weight:700;margin-top:14px}
+h1{font-size:26px;font-weight:700;margin-top:8px}
 header p{color:#8a8178;font-size:15px;margin-top:6px}
-.controls{max-width:520px;margin:36px auto 0;text-align:center}
+.controls{max-width:520px;margin:18px auto 0;text-align:center}
 .search{width:100%;-webkit-appearance:none;appearance:none;padding:10px 18px;border:1px solid #eadfce;border-radius:999px;background:#fff;font-size:15px;color:#3A3632;outline:none;text-align:center}
 .search:focus{border-color:#7FA88C}
 .chips{display:flex;gap:6px;justify-content:center;align-items:center;margin:14px auto 0;flex-wrap:wrap;text-align:center}
@@ -49,7 +49,7 @@ header p{color:#8a8178;font-size:15px;margin-top:6px}
 .subchips .chip{font-size:12px;padding:5px 9px;color:#a39a8d}
 .subchips .chip.active{background:#E8DFC9;color:#5c554b}
 @media(max-width:640px){.chips{flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;overflow-y:hidden;max-width:100%;padding:2px 2px 6px;scrollbar-width:none;-webkit-overflow-scrolling:touch}.chips::-webkit-scrollbar{display:none}.chip{flex:0 0 auto}}
-.grid{display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-start;gap:28px 18px;margin-top:44px;text-align:center}
+.grid{display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-start;gap:28px 18px;margin-top:32px;text-align:center}
 @media(min-width:1024px){.grid{gap:36px 22px}.grid .card{flex-basis:calc((100% - 88px)/5)}}
 .card{text-align:center;flex:0 1 calc((100% - 18px)/2);min-width:0;display:flex;flex-direction:column;align-items:center}
 .card .thumb{width:100%;aspect-ratio:3/4;overflow:hidden;border-radius:16px;background:#fff;cursor:pointer;border:none;padding:0;display:block}
@@ -73,13 +73,20 @@ footer a:hover{text-decoration:underline}
 header p{margin:4px 0;line-height:1.4}
 body{font-family:'Nunito',system-ui,sans-serif}
 h1,h2,.card h3{font-family:'Quicksand','Nunito',sans-serif;letter-spacing:.01em}
-.intro{max-width:680px;margin:28px auto 0;text-align:center;color:#6b6257;line-height:1.7;font-size:15px}
+.intro{max-width:680px;margin:64px auto 0;text-align:center;color:#6b6257;line-height:1.7;font-size:15px}
 .intro h2,.guide h2{font-family:'Quicksand','Nunito',sans-serif;color:#234638;font-size:22px;margin:0 0 10px}
 .intro p{margin:0 0 12px}
 .guide{max-width:680px;margin:64px auto 0;text-align:left;color:#6b6257;line-height:1.7;font-size:15px}
 .guide h2{text-align:center}
 .guide h3{font-family:'Quicksand','Nunito',sans-serif;color:#234638;font-size:17px;margin:22px 0 6px}
 .guide p{margin:0 0 10px}
+.activity-nav{display:flex;gap:8px;justify-content:center;align-items:center;flex-wrap:wrap;margin:0 auto 14px}
+.activity{display:inline-flex;align-items:center;gap:7px;padding:8px 16px;border-radius:999px;font-family:'Quicksand','Nunito',sans-serif;font-size:14px;font-weight:700;line-height:1;white-space:nowrap}
+.activity svg{width:16px;height:16px;flex:0 0 auto}
+.activity.active{background:#234638;color:#fff}
+.activity.soon{background:#EFE7D8;color:#a39a8d;cursor:default;user-select:none}
+.activity .soon-badge{font-family:'Nunito',sans-serif;font-size:10px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;background:#fff;color:#a39a8d;border-radius:999px;padding:3px 7px}
+@media(max-width:640px){.activity{padding:7px 12px;font-size:13px;gap:6px}.activity .soon-badge{font-size:9px;padding:2px 6px}}
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "ItemList", "name": "Free Printable Coloring Page Packs", "numberOfItems": 21, "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Christmas 1 Coloring Pages", "url": "https://cactuscraft.art/christmas-coloring-pages/"}, {"@type": "ListItem", "position": 2, "name": "Christmas 2 Coloring Pages", "url": "https://cactuscraft.art/christmas-vol2-coloring-pages/"}, {"@type": "ListItem", "position": 3, "name": "Christmas 3 Coloring Pages", "url": "https://cactuscraft.art/christmas-vol3-coloring-pages/"}, {"@type": "ListItem", "position": 4, "name": "Christmas 4 Coloring Pages", "url": "https://cactuscraft.art/christmas-vol4-coloring-pages/"}, {"@type": "ListItem", "position": 5, "name": "Christmas 5 Coloring Pages", "url": "https://cactuscraft.art/christmas-vol5-coloring-pages/"}, {"@type": "ListItem", "position": 6, "name": "New Year 1 Coloring Pages", "url": "https://cactuscraft.art/new-year-coloring-pages/"}, {"@type": "ListItem", "position": 7, "name": "New Year 2 Coloring Pages", "url": "https://cactuscraft.art/new-year-vol2-coloring-pages/"}, {"@type": "ListItem", "position": 8, "name": "New Year 3 Coloring Pages", "url": "https://cactuscraft.art/new-year-vol3-coloring-pages/"}, {"@type": "ListItem", "position": 9, "name": "New Year 4 Coloring Pages", "url": "https://cactuscraft.art/new-year-vol4-coloring-pages/"}, {"@type": "ListItem", "position": 10, "name": "New Year 5 Coloring Pages", "url": "https://cactuscraft.art/new-year-vol5-coloring-pages/"}, {"@type": "ListItem", "position": 11, "name": "Winter Coloring Pages", "url": "https://cactuscraft.art/winter-coloring-pages/"}, {"@type": "ListItem", "position": 12, "name": "Spring Garden Coloring Pages", "url": "https://cactuscraft.art/spring-coloring-pages/"}, {"@type": "ListItem", "position": 13, "name": "Ocean Animals Coloring Pages", "url": "https://cactuscraft.art/ocean-animals-coloring-pages/"}, {"@type": "ListItem", "position": 14, "name": "Farm Animals Coloring Pages", "url": "https://cactuscraft.art/farm-animals-coloring-pages/"}, {"@type": "ListItem", "position": 15, "name": "Woodland Animals Coloring Pages", "url": "https://cactuscraft.art/woodland-animals-coloring-pages/"}, {"@type": "ListItem", "position": 16, "name": "Safari Animals Coloring Pages", "url": "https://cactuscraft.art/safari-animals-coloring-pages/"}, {"@type": "ListItem", "position": 17, "name": "Pets Coloring Pages", "url": "https://cactuscraft.art/pets-coloring-pages/"}, {"@type": "ListItem", "position": 18, "name": "Food Coloring Pages", "url": "https://cactuscraft.art/food-coloring-pages/"}, {"@type": "ListItem", "position": 19, "name": "Desserts Coloring Pages", "url": "https://cactuscraft.art/desserts-coloring-pages/"}, {"@type": "ListItem", "position": 20, "name": "Fruits Coloring Pages", "url": "https://cactuscraft.art/fruits-coloring-pages/"}, {"@type": "ListItem", "position": 21, "name": "Flower Coloring Pages", "url": "https://cactuscraft.art/flower-coloring-pages/"}]}</script>
@@ -93,15 +100,15 @@ h1,h2,.card h3{font-family:'Quicksand','Nunito',sans-serif;letter-spacing:.01em}
 <p class="byline">by Cactuscat</p>
 </header>
 
-<section class="intro" aria-label="About Cactuscraft coloring pages">
-<h2>Free Printable Coloring Pages for Kids and Families</h2>
-<p>Cactuscraft is a free library of original coloring page packs made for young children and the grown-ups who print for them. Every pack contains ten black-and-white pages with bold, clean outlines and large coloring areas, so preschoolers and early elementary kids can finish a picture without getting lost in tiny details. Themes follow the seasons and holidays families actually celebrate — Christmas, New Year, Valentine's Day, winter and spring — alongside everyday favorites like farm animals, ocean animals, pets, food and flowers.</p>
-<p>There is no sign-up and nothing to buy. Tap any cover to preview all ten pages, then use the Free PDF Download button to save the complete pack. Each PDF is sized for A4 and US Letter paper, and the pages also work well on a tablet with a coloring app. New packs are added regularly, and every pack on this page stays free to download and print at home, in the classroom, or for a quiet afternoon at the kitchen table.</p>
-</section>
 <div class="controls">
+<!-- Activity projects: add future projects as another .activity item here. -->
+<nav class="activity-nav" aria-label="Activity projects">
+<span class="activity active" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 3a2.8 2.8 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/></svg>Coloring Pages</span>
+<span class="activity soon" aria-disabled="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16v16H4z"/><path d="M4 9h9V4M20 15h-9v5M9 20v-6H4M15 9h5"/></svg>Mazes<span class="soon-badge">Coming Soon</span></span>
+</nav>
 <input class="search" id="search" type="search" placeholder="Search" aria-label="Search coloring packs">
 <div class="chips">
-<button class="chip theme-chip active" data-filter="trending">Trending</button><button class="chip theme-chip" data-filter="holidays">Holidays</button>
+<button class="chip theme-chip active" data-filter="all">All</button><!-- Trending hidden until real per-pack view/download data is sufficient; do not fake ranking. --><button class="chip theme-chip" data-filter="trending" hidden>Trending</button><button class="chip theme-chip" data-filter="holidays">Holidays</button>
 <button class="chip theme-chip" data-filter="animals">Animals</button>
 <button class="chip theme-chip" data-filter="food">Food</button>
 <button class="chip theme-chip" data-filter="plants">Plants</button>
@@ -144,6 +151,11 @@ h1,h2,.card h3{font-family:'Quicksand','Nunito',sans-serif;letter-spacing:.01em}
 <article class="card" data-series="plants" data-category="plants" data-sub="flower" data-name="flower flowers"><button class="thumb" data-pack="flower" aria-label="View Flower pages"><img src="images/thumbs/flower.jpg?v=20261221-opt" alt="Flower colored preview" loading="lazy"></button><h2><a href="/flower-coloring-pages/" style="color:inherit;font-size:inherit">Flower</a></h2><p class="view">Tap image to view pages</p><a href="https://drive.google.com/file/d/1QX1c8PHVTqrZ2y7Pw4R-W_7jCEa57pUh/view?usp=sharing" data-pack-name="Flower">Free PDF Download</a></article>
 </main>
 <p class="empty" id="empty">No packs found.</p>
+<section class="intro" aria-label="About Cactuscraft coloring pages">
+<h2>Free Printable Coloring Pages for Kids and Families</h2>
+<p>Cactuscraft is a free library of original coloring page packs made for young children and the grown-ups who print for them. Every pack contains ten black-and-white pages with bold, clean outlines and large coloring areas, so preschoolers and early elementary kids can finish a picture without getting lost in tiny details. Themes follow the seasons and holidays families actually celebrate — Christmas, New Year, Valentine's Day, winter and spring — alongside everyday favorites like farm animals, ocean animals, pets, food and flowers.</p>
+<p>There is no sign-up and nothing to buy. Tap any cover to preview all ten pages, then use the Free PDF Download button to save the complete pack. Each PDF is sized for A4 and US Letter paper, and the pages also work well on a tablet with a coloring app. New packs are added regularly, and every pack on this page stays free to download and print at home, in the classroom, or for a quiet afternoon at the kitchen table.</p>
+</section>
 <section class="guide" aria-label="Parent guide to printing and coloring">
 <h2>A Quick Guide for Parents and Teachers</h2>
 <h3>How to download and print</h3>
@@ -160,7 +172,7 @@ h1,h2,.card h3{font-family:'Quicksand','Nunito',sans-serif;letter-spacing:.01em}
 var cards=[].slice.call(document.querySelectorAll('.card'));
 cards.forEach(function(c){var pack=(c.querySelector('[data-pack]')||{}).dataset||{};if(/valentine/.test((c.dataset.name||'')+' '+(pack.pack||''))){c.dataset.category='holidays';c.dataset.sub='valentines';}});
 var search=document.getElementById('search'),empty=document.getElementById('empty'),subBox=document.getElementById('subchips');
-var filter='trending',sub='all';
+var filter='all',sub='all';
 var SUBS={holidays:[['all','All'],['christmas','Christmas'],['newyear','New Year'],['valentines',"Valentine's Day"],['winter','Winter'],['spring','Spring']],
 animals:[['all','All'],['ocean','Ocean'],['farm','Farm'],['woodland','Woodland'],['safari','Safari'],['pets','Pets']],
 food:[['all','All'],['food','Food'],['desserts','Desserts'],['fruits','Fruits']],
@@ -179,7 +191,7 @@ var TRENDING={christmas:0,newyear:1,valentines:2,winter:3,ocean:4,pets:5,safari:
 function apply(){
   var q=search.value.trim().toLowerCase(),shown=0;
   cards.forEach(function(c,i){
-    var ok=(filter==='trending'||c.dataset.category===filter)
+    var ok=(filter==='all'||filter==='trending'||c.dataset.category===filter)
       &&(sub==='all'||c.dataset.sub===sub)
       &&(!q||c.dataset.name.indexOf(q)>-1);
     c.style.order=(filter==='trending'?((TRENDING[c.dataset.sub]!==undefined?TRENDING[c.dataset.sub]:99)*100+i):i);

@@ -1,7 +1,7 @@
-Cactuscraft social links cleanup 2026-12-21
-Baseline: adsense-fix-deploy-2026-12-21/index.html (live deployed version)
-Files: index.html only (overwrite repo root index.html)
-Removed: Instagram, TikTok, YouTube footer links + sameAs structured data entries
-Kept: Pinterest, Facebook, Ko-fi (footer + Ko-fi section); Facebook added to sameAs to match retained footer link
-Checked no IG/TikTok/YouTube in: 33 SEO landing pages + privacy (adsense-fix set), about/contact/terms (optimization set)
-No other content/SEO changes. Footer uses flex gap:14px, spacing auto-adjusts.
+Cactuscraft homepage V4.1 FINAL micro-adjustment (2026-12-21, NOT deployed)
+Baseline: multi-project nav V1.0 package (includes V3 phase 1 + social cleanup + AdSense fix)
+Changes (index.html only):
+- Top area compressed ~20px: wrap padding-top 28->18, h1 margin-top 14->8, controls margin-top 22->18. Logo size/font unchanged.
+- Theme nav order: All (default) -> Trending (hidden: insufficient real per-pack data, no fake ranking) -> Holidays -> Animals -> Food -> Plants.
+- JS default filter 'all' shows all public packs; category/subcategory/search/modal/PDF logic unchanged.
+Deploy: unzip over repo root (index.html overwrite). Rollback: backups/2026-12-21-pre-v4.1/index.html
