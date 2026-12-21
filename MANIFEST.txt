@@ -1,5 +1,4 @@
-CACTUSCRAFT V4.2 PREVIEW (2026-12-21) - NOT DEPLOYED
-Contents: index.html (extract to repo root after manual approval)
-Base: V4.1 FINAL deployed version
-Changes: spacing, search placeholder, data-driven page counts, contrast, Coloring Guide footer anchor, ItemList structured data 21->32 packs
-Rollback: backups/2026-12-21-pre-v4.2/index.html
+Cactuscraft detail pages V2.3 FINAL batch 2026-12-21
+33 detail pages + about/contact/privacy-policy/terms (unified footer) + sitemap.xml (unchanged URLs)
+Homepage NOT included (V4.2 FINAL unchanged). NOT deployed - awaiting parent deploy.
+Rollback: backups/2026-12-21-pre-v23-batch/
