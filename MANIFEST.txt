@@ -1,34 +1,7 @@
-AdSense fix deploy 2026-12-21: homepage intro+parent guide, 33 landing pages thickened, privacy COPPA/ad update, sitemap. No ad code, no Auto Ads.
-christmas-coloring-pages 164->236 words
-christmas-vol2-coloring-pages 140->207 words
-christmas-vol3-coloring-pages 130->202 words
-christmas-vol4-coloring-pages 129->197 words
-christmas-vol5-coloring-pages 134->199 words
-christmas-vol6-coloring-pages 140->203 words
-desserts-coloring-pages 115->179 words
-farm-animals-coloring-pages 133->196 words
-flower-coloring-pages 102->169 words
-food-coloring-pages 112->175 words
-fruits-coloring-pages 105->168 words
-new-year-coloring-pages 146->210 words
-new-year-vol10-coloring-pages 135->200 words
-new-year-vol2-coloring-pages 133->201 words
-new-year-vol3-coloring-pages 127->190 words
-new-year-vol4-coloring-pages 132->195 words
-new-year-vol5-coloring-pages 131->193 words
-new-year-vol6-coloring-pages 135->198 words
-new-year-vol7-coloring-pages 129->193 words
-new-year-vol8-coloring-pages 131->193 words
-new-year-vol9-coloring-pages 129->191 words
-ocean-animals-coloring-pages 131->195 words
-pets-coloring-pages 137->201 words
-safari-animals-coloring-pages 121->185 words
-spring-coloring-pages 103->163 words
-valentines-vol1-coloring-pages 137->197 words
-valentines-vol2-coloring-pages 119->171 words
-valentines-vol3-coloring-pages 116->174 words
-valentines-vol4-coloring-pages 127->189 words
-valentines-vol5-coloring-pages 121->178 words
-vehicles-coloring-pages 90->155 words
-winter-coloring-pages 104->168 words
-woodland-animals-coloring-pages 120->177 words
+Cactuscraft social links cleanup 2026-12-21
+Baseline: adsense-fix-deploy-2026-12-21/index.html (live deployed version)
+Files: index.html only (overwrite repo root index.html)
+Removed: Instagram, TikTok, YouTube footer links + sameAs structured data entries
+Kept: Pinterest, Facebook, Ko-fi (footer + Ko-fi section); Facebook added to sameAs to match retained footer link
+Checked no IG/TikTok/YouTube in: 33 SEO landing pages + privacy (adsense-fix set), about/contact/terms (optimization set)
+No other content/SEO changes. Footer uses flex gap:14px, spacing auto-adjusts.
