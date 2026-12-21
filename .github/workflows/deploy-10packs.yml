@@ -1,0 +1,27 @@
+name: Deploy 10 packs ZIP
+on:
+  push:
+    paths: ["cactuscraft-10packs-launch-deploy-2026-12-21.zip"]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Unzip overwrite
+        run: |
+          set -e
+          unzip -l cactuscraft-10packs-launch-deploy-2026-12-21.zip | head -n 200
+          unzip -o cactuscraft-10packs-launch-deploy-2026-12-21.zip -x "CNAME" "ads.txt" ".github/*" "__MACOSX/*" "*/.DS_Store" ".DS_Store"
+          rm -f cactuscraft-10packs-launch-deploy-2026-12-21.zip .github/workflows/deploy-10packs.yml
+          git checkout -- CNAME ads.txt || true
+          test -f index.html && test -f sitemap.xml && test -f image-sitemap.xml
+          grep -c "<loc>" sitemap.xml
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git status --short | head -n 300
+          git commit -m "Deploy 10 packs launch 2026-12-21 (unzip overwrite)"
+          git push
