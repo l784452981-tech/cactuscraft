@@ -1,10 +1,70 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-SMEY2T2NW1"></script>
 <script>
-window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-SMEY2T2NW1');
-document.addEventListener('click',function(e){var a=e.target.closest('a[href*="drive.google.com/file/"],a[href*="/pdfs/"]');if(!a||typeof gtag!=='function')return;var pack=a.getAttribute('data-pack-name')||'';if(!pack){var card=a.closest('.card');var title=card?card.querySelector('h2'):document.getElementById('modalTitle');pack=title?title.textContent.trim():document.title;}gtag('event','download_click',{pack_name:pack,link_url:a.href,link_text:a.textContent.trim(),transport_type:'beacon'});});
+/* Cactuscraft consent V4.1: GA4 loads only after explicit Accept. Default denied.
+   Withdraw -> re-Accept on the same page resumes GA (ga-disable cleared +
+   consent update) without reloading the script or repeating page_view. */
+window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
+gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',wait_for_update:500});
+(function(){
+var KEY='cactuscraft-consent',GA_ID='G-SMEY2T2NW1',loaded=false,active=false,lastDownload={};
+function choice(){try{return localStorage.getItem(KEY);}catch(e){return null;}}
+function save(v){try{localStorage.setItem(KEY,v);}catch(e){}}
+function grantGA(){
+ window['ga-disable-'+GA_ID]=false;
+ gtag('consent','update',{analytics_storage:'granted',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
+ active=true;
+ if(loaded)return;
+ loaded=true;
+ var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id='+GA_ID;document.head.appendChild(s);
+ gtag('js',new Date());
+ gtag('config',GA_ID,{allow_google_signals:false,allow_ad_personalization_signals:false});
+}
+function clearGACookies(){
+ document.cookie.split(';').forEach(function(c){var n=c.split('=')[0].trim();
+  if(n==='_ga'||n.indexOf('_ga_')===0||n==='_gid'||n==='_gat'){
+   var exp='=;expires=Thu, 01 Jan 1970 00:00:00 GMT;path=/';
+   document.cookie=n+exp;document.cookie=n+exp+';domain='+location.hostname;
+   document.cookie=n+exp+';domain=.'+location.hostname;}});
+}
+function stopGA(){
+ active=false;
+ window['ga-disable-'+GA_ID]=true;
+ gtag('consent','update',{analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
+ clearGACookies();
+}
+function banner(){
+ if(document.getElementById('cc-consent'))return;
+ var d=document.createElement('div');d.id='cc-consent';d.setAttribute('role','dialog');
+ d.setAttribute('aria-label','Cookie consent');
+ d.style.cssText='position:fixed;left:12px;right:12px;bottom:12px;z-index:9999;max-width:640px;margin:0 auto;background:#fff;color:#234638;border:1px solid #cfd8d2;border-radius:14px;box-shadow:0 8px 30px rgba(0,0,0,.18);padding:16px 18px;font-family:inherit;font-size:15px;line-height:1.5';
+ var btn='flex:1;min-width:130px;min-height:44px;border:1px solid #234638;border-radius:10px;background:#234638;color:#fff;font-size:15px;cursor:pointer';
+ d.innerHTML='<p style="margin:0 0 12px">We use Google Analytics cookies only if you accept, to understand which free printables families use. No analytics cookies are set before you choose, and downloads work either way. See our <a href="/privacy-policy/" style="color:#234638;text-decoration:underline">Privacy Policy</a>.</p>'
+ +'<div style="display:flex;gap:10px;flex-wrap:wrap">'
+ +'<button id="cc-accept" type="button" style="'+btn+'">Accept</button>'
+ +'<button id="cc-reject" type="button" style="'+btn+'">Reject</button></div>';
+ document.body.appendChild(d);
+ document.getElementById('cc-accept').addEventListener('click',function(){save('granted');d.remove();grantGA();});
+ document.getElementById('cc-reject').addEventListener('click',function(){save('denied');d.remove();stopGA();});
+}
+document.addEventListener('DOMContentLoaded',function(){
+ document.querySelectorAll('[data-cookie-settings]').forEach(function(a){
+  a.addEventListener('click',function(e){e.preventDefault();banner();});});
+ if(choice()==='granted')grantGA();
+ else if(choice()!=='denied')banner();
+});
+document.addEventListener('click',function(e){
+ if(choice()!=='granted'||!loaded||!active||window['ga-disable-'+GA_ID])return;
+ var a=e.target.closest('a[href*="drive.google.com/file/"],a[href*="/pdfs/"]');if(!a)return;
+ var now=Date.now();
+ if(lastDownload[a.href]&&now-lastDownload[a.href]<1500)return;
+ lastDownload[a.href]=now;
+ var pack=a.getAttribute('data-pack-name')||'';
+ if(!pack){var card=a.closest('.card');var title=card?card.querySelector('h2'):document.getElementById('modalTitle');pack=title?title.textContent.trim():document.title;}
+ gtag('event','download_click',{pack_name:pack,link_url:a.href,link_text:a.textContent.trim(),transport_type:'beacon'});
+});
+})();
 </script>
 <title>Playful New Year Animals Coloring Pages | Free PDF</title>
 <meta name="description" content="A dancing tiger cub, a whale under fireworks and a chick in a floral egg fill 10 free playful New Year coloring pages for kids. Printable PDF.">
@@ -62,10 +122,10 @@ document.addEventListener('click',function(e){var a=e.target.closest('a[href*="d
 <section class="pack-info" aria-label="About this coloring pack">
 <h2>About This Pack</h2><p>A tiger cub dances with folding fans, a whale swims beneath fireworks, and a chick hatches from a floral egg between two lanterns. A crab in a bow tie holds star lanterns in its claws while a baby rhino balances three oranges on its head. The simple compositions work well for quiet time, classroom activities, travel folders, or a short creative break after school.</p>
 <h2>What's Included</h2><ul class="included"><li><span class="check" aria-hidden="true">&#10003;</span><span><span data-pack-count>10</span> unique coloring pages</span></li><li><span class="check" aria-hidden="true">&#10003;</span><span>High-quality printable PDF</span></li><li><span class="check" aria-hidden="true">&#10003;</span><span>A4 paper size</span></li><li><span class="check" aria-hidden="true">&#10003;</span><span>Free download, no sign-up</span></li></ul>
-<h2>Creative Activity Ideas</h2><ul><li>Write one hope for the new year under each finished picture.</li><li>Print two copies and try bright party colors, then calm winter colors.</li><li>Hang finished pages as a New Year banner at home.</li></ul>
+<h2>Creative Activity Ideas</h2><p>Simple ideas for family time at home or a classroom activity — an adult can set up each one in a minute.</p><ul><li>Color the tiger cub&#x27;s folding fans, then fold a sheet of paper back and forth to make a real paper fan to wave.</li><li>On the baby rhino page, stack three real oranges or balls on the table and see how high your tower gets before it wobbles.</li><li>Color the teapot pouring tea, then set out toy cups and pretend to serve tea to the finished pages propped up around the table.</li></ul>
 <h2>Printing Instructions</h2><p>Print on A4 at actual size, or choose Fit to Page on US Letter. Crayons and colored pencils work well on regular paper; use thicker paper for markers to prevent bleed-through.</p>
 </section>
 <section class="also" aria-label="Related coloring packs"><h2>You May Also Like</h2><div class="cards"><a class="card" href="/new-year-vol4-coloring-pages/"><img src="/images/newyear4.jpg" alt="New Year Celebration Animals Coloring Pages for Kids cover" loading="lazy"><span class="card-title">New Year Celebration Animals</span></a><a class="card" href="/new-year-vol6-coloring-pages/"><img src="/images/newyear6.jpg" alt="New Year 2027 Countdown Coloring Pages for Kids cover" loading="lazy"><span class="card-title">New Year 2027 Countdown</span></a><a class="card" href="/new-year-vol3-coloring-pages/"><img src="/images/newyear3.jpg" alt="Lunar New Year Animal Coloring Pages for Kids cover" loading="lazy"><span class="card-title">Lunar New Year Animal</span></a><a class="card" href="/new-year-vol7-coloring-pages/"><img src="/images/newyear7.jpg" alt="New Year 2027 Wishes and Goals Coloring Pages for Kids cover" loading="lazy"><span class="card-title">New Year 2027 Wishes and Goals</span></a></div></section>
-<footer class="site-footer"><p>Cactuscraft by Cactuscat</p><nav aria-label="Site information"><a href="/#coloring-guide">Coloring Guide</a><a href="/about/">About</a><a href="/contact/">Contact</a><a href="/privacy-policy/">Privacy Policy</a><a href="/terms/">Terms</a></nav><nav aria-label="Follow Cactuscraft"><a href="https://www.pinterest.com/cactuscatprintables/" target="_blank" rel="noopener">Pinterest</a><a href="https://www.facebook.com/profile.php?id=61597499227478" target="_blank" rel="noopener">Facebook</a><a href="https://ko-fi.com/cactuscatprintables" target="_blank" rel="noopener">Ko-fi</a></nav></footer>
+<footer class="site-footer"><p>Cactuscraft by Cactuscat</p><nav aria-label="Site information"><a href="/coloring-guide/">Coloring Guide</a><a href="/about/">About</a><a href="/contact/">Contact</a><a href="/privacy-policy/">Privacy Policy</a><a href="#" data-cookie-settings>Cookie Settings</a><a href="/terms/">Terms</a></nav><nav aria-label="Follow Cactuscraft"><a href="https://www.pinterest.com/cactuscatprintables/" target="_blank" rel="noopener">Pinterest</a><a href="https://www.facebook.com/profile.php?id=61597499227478" target="_blank" rel="noopener">Facebook</a><a href="https://ko-fi.com/cactuscatprintables" target="_blank" rel="noopener">Ko-fi</a></nav></footer>
 </div><div class="lightbox" id="lightbox" role="dialog" aria-label="Page preview"><button type="button" id="lbClose" aria-label="Close preview">&times;</button><img id="lbImg" alt=""></div>
 <script>(function(){var n=document.querySelectorAll('.pack-pages figure').length;document.querySelectorAll('[data-pack-count]').forEach(function(el){el.textContent=n;});var lb=document.getElementById('lightbox'),im=document.getElementById('lbImg');document.querySelectorAll('[data-preview]').forEach(function(b){b.addEventListener('click',function(){var i=b.querySelector('img');im.src=i.src;im.alt=i.alt;lb.classList.add('open');});});var lastBtn=null,lastY=0;document.querySelectorAll('[data-preview]').forEach(function(b){b.addEventListener('click',function(){lastBtn=b;lastY=window.scrollY;});});function close(){lb.classList.remove('open');im.src='';window.scrollTo(0,lastY);if(lastBtn)lastBtn.focus({preventScroll:true});}document.getElementById('lbClose').addEventListener('click',close);lb.addEventListener('click',function(e){if(e.target===lb)close();});document.addEventListener('keydown',function(e){if(e.key==='Escape')close();});})();</script></body></html>
