@@ -1,0 +1,22 @@
+name: Deploy categories
+on:
+  push:
+    paths: [".github/workflows/deploy-categories.yml"]
+permissions:
+  contents: write
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          curl -L -o /tmp/pkg.zip https://github.com/l784452981-tech/cactuscraft/releases/download/deploy-categories-2026-12-23/category-slim-deploy-2026-12-23.zip
+          unzip -o /tmp/pkg.zip -d .
+          python3 patch_categories.py
+          rm -f patch_categories.py
+          rm -rf .github
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Deploy categories" || echo "nothing"
+          git push
