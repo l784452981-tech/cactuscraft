@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Setting Up a Classroom Print Station for Coloring Pages | Cactuscraft</title>
+<meta name="description" content="Set up a calm classroom print station for coloring pages: batch printing, paper for markers, ink-saving settings and simple troubleshooting.">
+<link rel="canonical" href="https://cactuscraft.art/guides/classroom-print-station/"><meta name="robots" content="index,follow">
+<meta property="og:type" content="website"><meta property="og:title" content="Setting Up a Classroom Print Station for Coloring Pages | Cactuscraft"><meta property="og:description" content="Set up a calm classroom print station for coloring pages: batch printing, paper for markers, ink-saving settings and simple troubleshooting."><meta property="og:url" content="https://cactuscraft.art/guides/classroom-print-station/">
+<meta name="theme-color" content="#FAF3E7"><link rel="icon" href="/images/favicon.png?v=20261221-opt">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
+<style>*{box-sizing:border-box}body{margin:0;font-family:'Nunito',system-ui,sans-serif;background:#FAF3E7;color:#3A3632;line-height:1.65}.wrap{max-width:760px;margin:0 auto;padding:32px 20px 48px}header{text-align:center}header img{width:72px;height:72px;object-fit:contain}h1,h2,h3{font-family:'Quicksand','Nunito',sans-serif;color:#234638}h1{font-size:30px;margin:12px 0 6px}h2{font-size:21px;margin:30px 0 8px;text-align:center}h3{font-size:17px;margin:20px 0 4px}p,li{font-size:16px}a{color:#234638;font-weight:600}.intro{text-align:center;color:#5c554d;margin:0 auto;max-width:600px}main{background:#fff;border-radius:20px;padding:28px;margin-top:24px}ol,ul{margin:8px 0 8px 20px;padding:0}.tip{background:#F2F6F0;border:1px solid #D8E4D4;border-radius:12px;padding:12px 16px;margin:14px 0}.site-footer{margin-top:40px;padding-top:20px;border-top:1px solid #eadfce;font-size:13px;color:#6f665c;text-align:center}.site-footer nav{display:flex;gap:8px 16px;justify-content:center;flex-wrap:wrap;margin-top:10px}.site-footer a{color:#234638;font-weight:600;text-decoration:none}@media(max-width:640px){main{padding:22px 18px}h1{font-size:26px}}</style>
+
+<!-- Google tag (gtag.js) -->
+<script>
+/* Cactuscraft consent V4.1: GA4 loads only after explicit Accept. Default denied.
+   Withdraw -> re-Accept on the same page resumes GA (ga-disable cleared +
+   consent update) without reloading the script or repeating page_view. */
+window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
+gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',wait_for_update:500});
+(function(){
+var KEY='cactuscraft-consent',GA_ID='G-SMEY2T2NW1',loaded=false,active=false,lastDownload={};
+function choice(){try{return localStorage.getItem(KEY);}catch(e){return null;}}
+function save(v){try{localStorage.setItem(KEY,v);}catch(e){}}
+function grantGA(){
+ window['ga-disable-'+GA_ID]=false;
+ gtag('consent','update',{analytics_storage:'granted',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
+ active=true;
+ if(loaded)return;
+ loaded=true;
+ var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id='+GA_ID;document.head.appendChild(s);
+ gtag('js',new Date());
+ gtag('config',GA_ID,{allow_google_signals:false,allow_ad_personalization_signals:false});
+}
+function clearGACookies(){
+ document.cookie.split(';').forEach(function(c){var n=c.split('=')[0].trim();
+  if(n==='_ga'||n.indexOf('_ga_')===0||n==='_gid'||n==='_gat'){
+   var exp='=;expires=Thu, 01 Jan 1970 00:00:00 GMT;path=/';
+   document.cookie=n+exp;document.cookie=n+exp+';domain='+location.hostname;
+   document.cookie=n+exp+';domain=.'+location.hostname;}});
+}
+function stopGA(){
+ active=false;
+ window['ga-disable-'+GA_ID]=true;
+ gtag('consent','update',{analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
+ clearGACookies();
+}
+function banner(){
+ if(document.getElementById('cc-consent'))return;
+ var d=document.createElement('div');d.id='cc-consent';d.setAttribute('role','dialog');
+ d.setAttribute('aria-label','Cookie consent');
+ d.style.cssText='position:fixed;left:12px;right:12px;bottom:12px;z-index:9999;max-width:640px;margin:0 auto;background:#fff;color:#234638;border:1px solid #cfd8d2;border-radius:14px;box-shadow:0 8px 30px rgba(0,0,0,.18);padding:16px 18px;font-family:inherit;font-size:15px;line-height:1.5';
+ var btn='flex:1;min-width:130px;min-height:44px;border:1px solid #234638;border-radius:10px;background:#234638;color:#fff;font-size:15px;cursor:pointer';
+ d.innerHTML='<p style="margin:0 0 12px">We use Google Analytics cookies only if you accept, to understand which free printables families use. No analytics cookies are set before you choose, and downloads work either way. See our <a href="/privacy-policy/" style="color:#234638;text-decoration:underline">Privacy Policy</a>.</p>'
+ +'<div style="display:flex;gap:10px;flex-wrap:wrap">'
+ +'<button id="cc-accept" type="button" style="'+btn+'">Accept</button>'
+ +'<button id="cc-reject" type="button" style="'+btn+'">Reject</button></div>';
+ document.body.appendChild(d);
+ document.getElementById('cc-accept').addEventListener('click',function(){save('granted');d.remove();grantGA();});
+ document.getElementById('cc-reject').addEventListener('click',function(){save('denied');d.remove();stopGA();});
+}
+document.addEventListener('DOMContentLoaded',function(){
+ document.querySelectorAll('[data-cookie-settings]').forEach(function(a){
+  a.addEventListener('click',function(e){e.preventDefault();banner();});});
+ if(choice()==='granted')grantGA();
+ else if(choice()!=='denied')banner();
+});
+document.addEventListener('click',function(e){
+ if(choice()!=='granted'||!loaded||!active||window['ga-disable-'+GA_ID])return;
+ var a=e.target.closest('a[href*="drive.google.com/file/"],a[href*="/pdfs/"]');if(!a)return;
+ var now=Date.now();
+ if(lastDownload[a.href]&&now-lastDownload[a.href]<1500)return;
+ lastDownload[a.href]=now;
+ var pack=a.getAttribute('data-pack-name')||'';
+ if(!pack){var card=a.closest('.card');var title=card?card.querySelector('h2'):document.getElementById('modalTitle');pack=title?title.textContent.trim():document.title;}
+ gtag('event','download_click',{pack_name:pack,link_url:a.href,link_text:a.textContent.trim(),transport_type:'beacon'});
+});
+})();
+</script>
+</head><body><div class="wrap"><header><a href="/"><img src="/images/logo.png?v=20261221-opt" alt="Cactuscraft logo"></a><h1>Setting Up a Classroom Print Station for Coloring Pages</h1><p class="intro">Set up a calm classroom print station for coloring pages: batch printing, paper for markers, ink-saving settings and simple troubleshooting.</p></header>
+<main>
+<p>This guide is about logistics, not basic printing: how to run coloring pages smoothly for a whole class or a busy family without wasting paper, ink or lesson time. (For single-page print settings, see <a href="/coloring-guide/">our Coloring Guide</a>.)</p>
+<h3>Print once, file by theme
+Instead of printing on demand, batch-print a small library at the start of each month: two or three themes, ten copies each, stored in labeled folders or magazine files children can reach. A visible, limited choice (&quot;animals or vehicles today?&quot;) prevents the twenty-minute browse that eats art time. Keep one master copy of each pack in a binder so reprints never require searching the website mid-lesson.</h3>
+<h3>Paper and tools that survive markers
+Standard copy paper handles crayons and colored pencils perfectly. If children use washable markers, step up to slightly heavier paper (around 100–120 gsm) to reduce bleed-through, and place a scrap sheet or thin board under each page. In classrooms, a laminated &quot;coloring mat&quot; under the page protects tables and gives a firm surface on carpet. Test one page with your markers before printing thirty.</h3>
+<h3>Batch settings that save ink
+Coloring pages are line art: set the printer to grayscale or black-only and, if available, draft or toner-save mode. Lines stay bold and readable while ink use drops sharply. Print single-sided so finished pages can go straight onto display boards, and check the first sheet of every batch for cropped edges before walking away — one misaligned stack wastes more than any setting saves.</h3>
+<h3>Troubleshooting the common problems
+Faint or broken lines usually mean a low toner cartridge or an over-aggressive draft mode; switch to normal quality for that batch. Pages printing small with wide borders mean the PDF viewer is shrinking to fit — choose &quot;Fit&quot; or &quot;Actual size&quot; consistently and keep margins even. Curled pages from a warm laser printer flatten under a book in minutes. If a download opens slowly, save the PDF to the classroom computer once and print from the saved file all term.</h3>
+<h3>A calm routine
+Hand out pages face-down with tools already on tables, start a quiet timer or music, and keep a &quot;finished early&quot; folder with one more-detailed page per theme. The routine, repeated, is what makes coloring a restful part of the day rather than a scramble.</h3>
+<h2>Free Packs to Try</h2><p><a href="/vehicles-coloring-pages/">Vehicles Coloring Pages</a> · <a href="/farm-animals-coloring-pages/">Farm Animals Coloring Pages</a> · <a href="/fruits-coloring-pages/">Fruits Coloring Pages</a></p><p><a href="/coloring-guide/">Back to the Coloring Guide</a></p>
+</main>
+<footer class="site-footer"><p>Cactuscraft by Cactuscat</p><nav aria-label="Site information"><a href="/coloring-guide/">Coloring Guide</a><a href="/about/">About</a><a href="/contact/">Contact</a><a href="/privacy-policy/">Privacy Policy</a><a href="#" data-cookie-settings>Cookie Settings</a><a href="/terms/">Terms</a></nav><nav aria-label="Follow Cactuscraft"><a href="https://www.pinterest.com/cactuscatprintables/" target="_blank" rel="noopener">Pinterest</a><a href="https://www.facebook.com/profile.php?id=61597499227478" target="_blank" rel="noopener">Facebook</a><a href="https://ko-fi.com/cactuscatprintables" target="_blank" rel="noopener">Ko-fi</a></nav></footer>
+</div></body></html>
