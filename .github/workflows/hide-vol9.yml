@@ -28,6 +28,9 @@ jobs:
           git status --short
           test "$(git diff --name-only | wc -l)" -eq 9
           test -f tools/regression/67-pack-manifest.csv
+          echo "--- regression.yml diff (token lacks workflows permission; applied via web UI) ---"
+          git diff -- .github/workflows/regression.yml
+          git checkout -- .github/workflows/regression.yml
           rm -f patch_hide_vol9.py patch-hide-vol9.zip .github/workflows/hide-vol9.yml
           rm -rf regression-update
           git status --short
