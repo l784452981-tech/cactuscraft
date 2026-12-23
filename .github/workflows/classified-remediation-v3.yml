@@ -1,0 +1,42 @@
+name: Classified remediation V3 (temporary)
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Download and unzip patch at repo root
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh release download classified-remediation-v3-2026-12-23 --pattern 'patch-classified-v3.zip' --clobber
+          unzip -o patch-classified-v3.zip
+          ls -l patch_classified_v3.py
+          test -f patch_classified_v3.py
+      - name: Run patch twice
+        run: |
+          set -euo pipefail
+          echo '=== FIRST RUN ==='
+          python3 patch_classified_v3.py 2>&1 | tee /tmp/first.log
+          echo '=== SECOND RUN ==='
+          python3 patch_classified_v3.py 2>&1 | tee /tmp/second.log
+          echo '=== GIT STATUS ==='
+          git status --short
+      - name: Remove script and temporary workflow, commit and push
+        run: |
+          set -euo pipefail
+          rm -f patch_classified_v3.py patch-classified-v3.zip .github/workflows/classified-remediation-v3.yml
+          test -f .github/workflows/regression.yml
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -A
+          git status --short
+          git diff --cached --stat
+          git commit -m 'Deploy classified remediation V3'
+          git push origin HEAD:main
