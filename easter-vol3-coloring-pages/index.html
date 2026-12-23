@@ -128,4 +128,46 @@ document.addEventListener('click',function(e){
 <section class="also"><h2>You May Also Like</h2><div class="cards"><a class="card" href="/easter-vol1-coloring-pages/"><img src="/images/easter1.jpg" alt="Easter Vol.1 egg transformations coloring page preview" loading="lazy">Easter Vol.1</a><a class="card" href="/easter-vol2-coloring-pages/"><img src="/images/easter2.jpg" alt="Bunny Burrow Spring Coloring Pages for Kids cover" loading="lazy">Bunny Burrow Spring</a><a class="card" href="/easter-vol4-coloring-pages/"><img src="/images/easter4.jpg" alt="Spring Garden Vegetables Coloring Pages for Kids cover" loading="lazy">Spring Garden Vegetables</a><a class="card" href="/easter-vol5-coloring-pages/"><img src="/images/easter5.jpg" alt="Easter Vol.5 egg hunt surprises coloring page preview" loading="lazy">Easter Vol.5</a></div></section>
 <footer class="site-footer"><p>Cactuscraft by Cactuscat</p><nav aria-label="Site information"><a href="/coloring-guide/">Coloring Guide</a><a href="/about/">About</a><a href="/contact/">Contact</a><a href="/privacy-policy/">Privacy Policy</a><a href="#" data-cookie-settings>Cookie Settings</a><a href="/terms/">Terms</a></nav><nav aria-label="Follow Cactuscraft"><a href="https://www.pinterest.com/cactuscatprintables/" target="_blank" rel="noopener">Pinterest</a><a href="https://www.facebook.com/profile.php?id=61597499227478" target="_blank" rel="noopener">Facebook</a><a href="https://ko-fi.com/cactuscatprintables" target="_blank" rel="noopener">Ko-fi</a></nav></footer>
 </div><div class="lightbox" id="lightbox" role="dialog" aria-label="Page preview"><button type="button" id="lbClose" aria-label="Close preview">&times;</button><img id="lbImg" alt=""></div>
-<script>(function(){var n=document.querySelectorAll('.pack-pages figure').length;document.querySelectorAll('[data-pack-count]').forEach(function(el){el.textContent=n;});var lb=document.getElementById('lightbox'),im=document.getElementById('lbImg');document.querySelectorAll('[data-preview]').forEach(function(b){b.addEventListener('click',function(){var i=b.querySelector('img');im.src=i.src;im.alt=i.alt;lb.classList.add('open');});});var lastBtn=null,lastY=0;document.querySelectorAll('[data-preview]').forEach(function(b){b.addEventListener('click',function(){lastBtn=b;lastY=window.scrollY;});});function close(){lb.classList.remove('open');im.src='';window.scrollTo(0,lastY);if(lastBtn)lastBtn.focus({preventScroll:true});}document.getElementById('lbClose').addEventListener('click',close);lbx.addEventListener('click',function(e){if(e.target===lbx)close();});document.addEventListener('keydown',function(e){if(e.key==='Escape')close();});})();</script></body></html>
+<script>(function(){var n=document.querySelectorAll('.pack-pages figure').length;document.querySelectorAll('[data-pack-count]').forEach(function(el){el.textContent=n;});var lb=document.getElementById('lightbox'),im=document.getElementById('lbImg');document.querySelectorAll('[data-preview]').forEach(function(b){b.addEventListener('click',function(){var i=b.querySelector('img');im.src=i.src;im.alt=i.alt;lb.classList.add('open');});});var lastBtn=null,lastY=0;document.querySelectorAll('[data-preview]').forEach(function(b){b.addEventListener('click',function(){lastBtn=b;lastY=window.scrollY;});});function close(){lb.classList.remove('open');im.src='';window.scrollTo(0,lastY);if(lastBtn)lastBtn.focus({preventScroll:true});}document.getElementById('lbClose').addEventListener('click',close);lbx.addEventListener('click',function(e){if(e.target===lbx)close();});document.addEventListener('keydown',function(e){if(e.key==='Escape')close();});})();</script>
+<style id="ux-final-css">
+.ux-lb{position:fixed;inset:0;background:rgba(20,32,26,.92);z-index:9999;display:none;align-items:center;justify-content:center}
+.ux-lb.open{display:flex}
+.ux-lb img{max-width:min(92vw,640px);max-height:88vh;object-fit:contain;background:#fff;border-radius:8px}
+.ux-lb button{position:absolute;border:0;cursor:pointer;background:rgba(255,255,255,.92);color:#234638;width:44px;height:44px;border-radius:50%;font-size:24px;line-height:1}
+.ux-lb .ux-prev{left:10px;top:50%;transform:translateY(-50%)}
+.ux-lb .ux-next{right:10px;top:50%;transform:translateY(-50%)}
+.ux-lb .ux-close{right:12px;top:12px}
+.ux-lb .ux-page{position:absolute;bottom:16px;left:50%;transform:translateX(-50%);color:#fff;font-size:15px;font-weight:700}
+</style>
+<script id="ux-final-js">
+(function(){
+var imgs=[].slice.call(document.querySelectorAll('img[src*="images/coloring-pages/"]'));
+if(imgs.length<2)imgs=[].slice.call(document.querySelectorAll('img')).filter(function(i){
+  return !/logo|thumbs\//.test(i.src)&&i.closest('main,body');}).slice(0,10);
+if(!imgs.length)return;
+var lb=document.createElement('div');lb.className='ux-lb';lb.setAttribute('role','dialog');lb.setAttribute('aria-label','Page preview');
+lb.innerHTML='<button class="ux-prev" aria-label="Previous page">&#8249;</button><img alt="">'+
+ '<button class="ux-next" aria-label="Next page">&#8250;</button>'+
+ '<button class="ux-close" aria-label="Close preview">&times;</button><div class="ux-page"></div>';
+document.body.appendChild(lb);
+var pic=lb.querySelector('img'),page=lb.querySelector('.ux-page'),idx=0;
+function show(i){idx=(i+imgs.length)%imgs.length;pic.src=imgs[idx].currentSrc||imgs[idx].src;
+  pic.alt=imgs[idx].alt||'';page.textContent=(idx+1)+' / '+imgs.length;}
+function open(i){show(i);lb.classList.add('open');document.body.style.overflow='hidden';}
+function close(){lb.classList.remove('open');document.body.style.overflow='';}
+imgs.forEach(function(im,i){im.style.cursor='zoom-in';
+  im.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();open(i);},true);});
+lb.querySelector('.ux-prev').onclick=function(e){e.stopPropagation();show(idx-1);};
+lb.querySelector('.ux-next').onclick=function(e){e.stopPropagation();show(idx+1);};
+lb.querySelector('.ux-close').onclick=close;
+lb.addEventListener('click',function(e){if(e.target===lb)close();});
+document.addEventListener('keydown',function(e){if(!lb.classList.contains('open'))return;
+  if(e.key==='Escape')close();else if(e.key==='ArrowLeft')show(idx-1);else if(e.key==='ArrowRight')show(idx+1);});
+var x0=null;
+lb.addEventListener('touchstart',function(e){x0=e.changedTouches[0].clientX;},{passive:true});
+lb.addEventListener('touchend',function(e){if(x0===null)return;
+  var dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>40)show(idx+(dx<0?1:-1));x0=null;},{passive:true});
+})();
+</script>
+
+</body></html>
