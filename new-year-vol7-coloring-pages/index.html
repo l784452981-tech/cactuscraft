@@ -129,6 +129,14 @@ document.addEventListener('click',function(e){
 <footer class="site-footer"><p>Cactuscraft by Cactuscat</p><nav aria-label="Site information"><a href="/coloring-guide/">Coloring Guide</a><a href="/about/">About</a><a href="/contact/">Contact</a><a href="/privacy-policy/">Privacy Policy</a><a href="#" data-cookie-settings>Cookie Settings</a><a href="/terms/">Terms</a></nav><nav aria-label="Follow Cactuscraft"><a href="https://www.pinterest.com/cactuscatprintables/" target="_blank" rel="noopener">Pinterest</a><a href="https://www.facebook.com/profile.php?id=61597499227478" target="_blank" rel="noopener">Facebook</a><a href="https://ko-fi.com/cactuscatprintables" target="_blank" rel="noopener">Ko-fi</a></nav></footer>
 </div><div class="lightbox" id="lightbox" role="dialog" aria-label="Page preview"><button type="button" id="lbClose" aria-label="Close preview">&times;</button><img id="lbImg" alt=""></div>
 <script>(function(){var n=document.querySelectorAll('.pack-pages figure').length;document.querySelectorAll('[data-pack-count]').forEach(function(el){el.textContent=n;});var lb=document.getElementById('lightbox'),im=document.getElementById('lbImg');document.querySelectorAll('[data-preview]').forEach(function(b){b.addEventListener('click',function(){var i=b.querySelector('img');im.src=i.src;im.alt=i.alt;lb.classList.add('open');});});var lastBtn=null,lastY=0;document.querySelectorAll('[data-preview]').forEach(function(b){b.addEventListener('click',function(){lastBtn=b;lastY=window.scrollY;});});function close(){lb.classList.remove('open');im.src='';window.scrollTo(0,lastY);if(lastBtn)lastBtn.focus({preventScroll:true});}document.getElementById('lbClose').addEventListener('click',close);lb.addEventListener('click',function(e){if(e.target===lb)close();});document.addEventListener('keydown',function(e){if(e.key==='Escape')close();});})();</script>
+
+
+
+
+
+
+
+
 <style id="ux-final-css">
 .ux-lb{position:fixed;inset:0;background:rgba(20,32,26,.92);z-index:9999;display:none;align-items:center;justify-content:center}
 .ux-lb.open{display:flex}
