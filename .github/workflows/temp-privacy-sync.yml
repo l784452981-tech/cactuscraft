@@ -1,0 +1,51 @@
+name: Temp Privacy Sync Deploy
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download and inspect patch
+        run: |
+          curl -fL -o /tmp/patch.zip "https://github.com/l784452981-tech/cactuscraft/releases/download/deploy-privacy-sync-2026-12-23/patch-privacy.zip"
+          echo "=== ZIP CONTENTS ==="
+          unzip -l /tmp/patch.zip
+          mkdir -p /tmp/patch && unzip -o /tmp/patch.zip -d /tmp/patch
+          find /tmp/patch -type f | sort
+      - name: Apply patch twice and verify
+        run: |
+          set -euo pipefail
+          mapfile -t SCRIPTS < <(find /tmp/patch -name '*.py' -type f | sort)
+          echo "Python scripts found: ${#SCRIPTS[@]}"
+          printf '%s\n' "${SCRIPTS[@]}"
+          if [ "${#SCRIPTS[@]}" -ne 1 ]; then echo "ABORT: expected exactly 1 python script"; exit 1; fi
+          SCRIPT="${SCRIPTS[0]}"
+          cat "$SCRIPT"
+          echo "=== RUN 1 (expect changes) ==="
+          python3 "$SCRIPT" | tee /tmp/run1.txt
+          git status --porcelain | tee /tmp/status1.txt
+          git diff --name-only | tee /tmp/changed1.txt
+          git diff > /tmp/diff1.patch
+          if [ ! -s /tmp/diff1.patch ] && [ ! -s /tmp/status1.txt ]; then echo "ABORT: first run made no change (drift/already applied)"; exit 1; fi
+          echo "=== RUN 2 (expect 0 changes) ==="
+          python3 "$SCRIPT" | tee /tmp/run2.txt
+          git diff > /tmp/diff2.patch
+          if ! cmp -s /tmp/diff1.patch /tmp/diff2.patch; then echo "ABORT: second run changed files further (not idempotent)"; git diff --stat; exit 1; fi
+          echo "Changed files:"; cat /tmp/changed1.txt
+          if grep -E '^\.github/|\.pdf$|^sitemap' /tmp/changed1.txt; then echo "ABORT: unexpected workflow/pdf/sitemap change"; exit 1; fi
+          git diff --stat
+          test -f .github/workflows/regression.yml
+          if [ -n "$(git diff -- .github/workflows/regression.yml)" ]; then echo "ABORT: regression.yml changed"; exit 1; fi
+      - name: Commit and push
+        run: |
+          rm .github/workflows/temp-privacy-sync.yml
+          test -f .github/workflows/regression.yml
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git status --short
+          git commit -m "Sync Privacy page GA4 retention and child-directed disclosure"
+          git push
