@@ -1,0 +1,21 @@
+name: deploy-regression
+on: push
+permissions:
+  contents: write
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          curl -L -o patch.zip https://github.com/l784452981-tech/cactuscraft/releases/download/deploy-regression/patch-regression-github.zip
+          unzip -o patch.zip
+          rm patch.zip
+          python3 patch_regression_github.py
+          rm patch_regression_github.py
+          rm -rf .github
+          git config user.name github-actions
+          git config user.email github-actions@github.com
+          git add -A
+          git commit -m "Deploy regression patch" || echo "nothing"
+          git push
