@@ -19,11 +19,15 @@ jobs:
           python3 patch_hide_vol9.py
           echo "--- changed tracked files after first run ---"
           git diff --name-only
-          test "$(git diff --name-only | wc -l)" -eq 10
+          git status --short
+          test "$(git diff --name-only | wc -l)" -eq 9
+          test -f tools/regression/67-pack-manifest.csv
           python3 patch_hide_vol9.py
           echo "--- changed tracked files after second run ---"
           git diff --name-only
-          test "$(git diff --name-only | wc -l)" -eq 10
+          git status --short
+          test "$(git diff --name-only | wc -l)" -eq 9
+          test -f tools/regression/67-pack-manifest.csv
           rm -f patch_hide_vol9.py patch-hide-vol9.zip .github/workflows/hide-vol9.yml
           rm -rf regression-update
           git status --short
