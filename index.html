@@ -157,6 +157,8 @@ h1,h2,.card h3{font-family:'Quicksand','Nunito',sans-serif;letter-spacing:.01em}
 <p>Free printables for parents &amp; teachers</p>
 <p class="byline">by Cactuscat</p>
 </header>
+<nav class="guides-entry" aria-label="Guides for parents and teachers" style="text-align:center;font-size:14px;color:#665d50;margin:10px auto 0;line-height:1.9"><span style="font-weight:600">Guides for parents &amp; teachers:</span> <a href="/coloring-guide/" style="color:#234638">Coloring Guide</a> · <a href="/guides/choosing-coloring-pages-by-age/" style="color:#234638">Choosing by Age</a> · <a href="/guides/classroom-print-station/" style="color:#234638">Classroom Print Station</a> · <a href="/guides/coloring-time-gentle-learning/" style="color:#234638">Gentle Learning</a> · <a href="/guides/calm-corners-travel-folders/" style="color:#234638">Calm Corners & Travel</a> · <a href="/guides/displaying-childrens-artwork/" style="color:#234638">Displaying Artwork</a></nav>
+
 
 <div class="controls">
 <!-- Activity nav (Coloring Pages/Mazes) hidden in Homepage Minimal V1.0; restore when a new activity launches. -->
@@ -315,12 +317,33 @@ function renderSubs(){
     subBox.appendChild(b);
   });
 }
+/*__EDU_ORDER_V1__ All view: seasonal keep dynamic seasonalRank (holiday
+   proximity) order; non-seasonal (animals/everyday/food/nature, category
+   round-robin, DOM order within category) interleave 2 seasonal : 1 other.
+   Category views keep the previous ordering formula unchanged. */
+function allOrder(c,i){
+  if(filter!=='all')return c.dataset.category==='seasonal'?(Math.round(seasonalRank(c.dataset.sub)*100)*1000+i):(10000000+i);
+  if(!allOrder.cache){
+    var S=[],byCat={animals:[],everyday:[],food:[],nature:[]},E=[],merged=[],si=0,ei=0;
+    cards.forEach(function(x,j){if(x.dataset.category==='seasonal')S.push(j);
+      else if(byCat[x.dataset.category])byCat[x.dataset.category].push(j);else E.push(j);});
+    S.sort(function(a,b){return (seasonalRank(cards[a].dataset.sub)-seasonalRank(cards[b].dataset.sub))||(a-b);});
+    var cats=['animals','everyday','food','nature'],left=true;
+    while(left){left=false;cats.forEach(function(k){if(byCat[k].length){E.push(byCat[k].shift());left=true;}});}
+    while(si<S.length||ei<E.length){
+      for(var n=0;n<2&&si<S.length;n++)merged.push(S[si++]);
+      if(ei<E.length)merged.push(E[ei++]);
+    }
+    allOrder.cache={};merged.forEach(function(j,pos){allOrder.cache[j]=pos;});
+  }
+  return allOrder.cache[i];
+}
 function apply(){
   var shown=0;
   cards.forEach(function(c,i){
     var ok=(filter==='all'||c.dataset.category===filter)
       &&(sub==='all'||c.dataset.sub===sub);
-    c.style.order=c.dataset.category==='seasonal'?(Math.round(seasonalRank(c.dataset.sub)*100)*1000+i):(10000000+i);
+    c.style.order=allOrder(c,i);
     c.style.display=ok?'':'none'; if(ok)shown++;
   });
   empty.style.display=shown?'none':'block';
