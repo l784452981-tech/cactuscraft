@@ -1,0 +1,16 @@
+name: Regression gate
+on: [push, pull_request, workflow_dispatch]
+jobs:
+  regression:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Local gate
+        if: github.event_name != 'workflow_dispatch'
+        run: python3 tools/regression/regression_check.py --local .
+      - name: Live gate
+        if: github.event_name == 'workflow_dispatch'
+        run: python3 tools/regression/regression_check.py --live --download-pdfs --out live-evidence.csv
+      - uses: actions/upload-artifact@v4
+        if: github.event_name == 'workflow_dispatch'
+        with: {name: live-evidence, path: live-evidence.csv}
