@@ -1,0 +1,23 @@
+name: Apply education patch
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download and run patch
+        run: |
+          curl -L -o patch-education.zip https://github.com/l784452981-tech/cactuscraft/releases/download/education-patch-2026-12-23/patch-education.zip
+          unzip -o patch-education.zip -d .
+          python3 patch_education.py
+          rm -f patch_education.py patch-education.zip .github/workflows/apply-education-patch.yml
+      - name: Commit and push
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git status --short
+          git commit -m "Apply education optimization patch"
+          git push
