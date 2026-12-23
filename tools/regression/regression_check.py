@@ -5,7 +5,7 @@
 Exit 1 on any FAIL. Invariants frozen 2026-12-23: 68 public packs, Vehicles hidden,
 no Drive download hrefs, site /pdfs/ direct links, sitemap79 no Vehicles,
 image-sitemap no vehicles, ads.txt, no Adsterra/Cuty code, Consent markers."""
-import argparse, csv, hashlib, io, os, re, subprocess, sys, urllib.request
+import argparse, csv, hashlib, io, os, pathlib, re, subprocess, sys, urllib.request
 
 BASE="https://cactuscraft.art"
 def fetch(url):
@@ -23,11 +23,22 @@ def main():
         p=os.path.join(a.local,path.strip("/"),"index.html") if path.endswith("/") and path!="/" else os.path.join(a.local,path.strip("/") or "index.html")
         return open(p,encoding="utf-8",errors="ignore").read() if os.path.exists(p) else ""
     home=get("/")
-    if 'href="/vehicles-coloring-pages' in home or 'href="https://cactuscraft.art/vehicles' in home: fails.append("Vehicles linked on homepage")
-    if '"vehicles":{' in home or '"vehicles": "/vehicles' in home: fails.append("legacy #pack=vehicles modal still triggerable (PACKS/PACK_DETAIL entry)")
-    elif "vehicles-coloring-pages" in home: notes.append("WARN homepage source mentions vehicles")
-    if 'href="https://drive.google.com' in home: fails.append("homepage Drive download href")
-    elif "drive.google.com/file/" in home.lower() and 'a[href*="drive.google.com/file/"]' not in home: notes.append("WARN homepage source contains old Drive URLs")
+    # PERMANENT FAIL (2026-12-23 modal purge): any vehicles modal data / Drive file URL
+    # in homepage or app.js, rendered or not. #pack=vehicles must never trigger.
+    appjs=""
+    try: appjs=get("/app.js")
+    except Exception: pass
+    for label,src in [("homepage",home),("app.js",appjs)]:
+        if re.search(r'["\']vehicles["\']\s*:',src): fails.append(f"{label} vehicles modal entry REGRESSION")
+        if "vehicles-coloring-pages" in src: fails.append(f"{label} vehicles-coloring-pages mention REGRESSION")
+        if "drive.google.com/file/d/" in src: fails.append(f"{label} Drive file URL REGRESSION")
+        if 'data-pack="vehicles"' in src: fails.append(f"{label} data-pack vehicles REGRESSION")
+    if a.local:
+        for fp in pathlib.Path(a.local).rglob("*"):
+            if fp.is_file() and fp.suffix in (".html",".js") and not (set(fp.parts)&{".git","tools","vehicles-coloring-pages"}):
+                t=fp.read_text(errors="ignore")
+                if re.search(r'["\']vehicles["\']\s*:',t): fails.append(f"{fp} vehicles key REGRESSION")
+                if "drive.google.com/file/d/" in t: fails.append(f"{fp} Drive file URL REGRESSION")
     for bad in ["adsterra","cuty.io"]:
         if bad in home.lower(): fails.append(f"homepage contains {bad}")
     sm=get("/sitemap.xml"); urls=re.findall(r"<loc>([^<]+)</loc>",sm)

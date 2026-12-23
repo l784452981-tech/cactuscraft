@@ -1,5 +1,7 @@
-# Deploy regression gate
-
-Pre-deploy / CI: `python3 tools/regression/regression_check.py --local .`
-Post-deploy: `python3 tools/regression/regression_check.py --live --download-pdfs`
-Any FAIL blocks deploy/completion. No whole-file overwrite of fixed pages; patches scripted, idempotent, asserted. Update manifest+sitemap expectation when packs added, explained in report.
+# Regression gate (permanent, 2026-12-23)
+push/PR: --local . ; workflow_dispatch: --live --download-pdfs.
+FAIL: 68 packs/sitemap79/image no vehicles/ads.txt/no Drive hrefs AND any
+vehicles modal entry, vehicles-coloring-pages mention, Drive file URL, or
+data-pack=vehicles in homepage/app.js/any html/js. #pack=vehicles must not trigger.
+Deploy rule: scripted idempotent patches with asserts only; never whole-file
+overwrite from old baseline; never delete .github/ (only the temp deploy workflow).
