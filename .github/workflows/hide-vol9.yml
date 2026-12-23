@@ -1,0 +1,35 @@
+name: Hide New Year Vol.9
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Apply hide Vol.9 patch
+        run: |
+          set -e
+          curl -L -o patch-hide-vol9.zip "https://github.com/l784452981-tech/cactuscraft/releases/download/hide-vol9-2026-12-23/patch-hide-vol9.zip"
+          unzip -o patch-hide-vol9.zip
+          ls -la patch_hide_vol9.py regression-update
+          python3 patch_hide_vol9.py
+          echo "--- changed tracked files after first run ---"
+          git diff --name-only
+          test "$(git diff --name-only | wc -l)" -eq 10
+          python3 patch_hide_vol9.py
+          echo "--- changed tracked files after second run ---"
+          git diff --name-only
+          test "$(git diff --name-only | wc -l)" -eq 10
+          rm -f patch_hide_vol9.py patch-hide-vol9.zip .github/workflows/hide-vol9.yml
+          rm -rf regression-update
+          git status --short
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git diff --cached --stat
+          git commit -m "Hide New Year Vol.9"
+          git push origin main
