@@ -11,7 +11,7 @@ jobs:
       - name: Local gate
         if: github.event_name != 'workflow_dispatch'
         run: python3 tools/regression/regression_check.py --local .
-      - name: Live gate
+      - name: Post-deploy live regression (67 public PDFs; hidden Vol.9+Vehicles excluded)
         if: github.event_name == 'workflow_dispatch'
         run: python3 tools/regression/regression_check.py --live --download-pdfs --out live-evidence.csv
       - uses: actions/upload-artifact@v4
