@@ -1,0 +1,19 @@
+name: Deploy drive13
+on: {push: {paths: ['.github/workflows/deploy-drive13.yml']}}
+permissions: {contents: write}
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          curl -L -o /tmp/p.zip https://github.com/l784452981-tech/cactuscraft/releases/download/deploy-drive13/patch.zip
+          unzip -o /tmp/p.zip
+          python3 patch_drive13.py
+          rm patch_drive13.py
+          rm -rf .github
+          git config user.name bot
+          git config user.email bot@users.noreply.github.com
+          git add -A
+          git commit -m "Deploy drive13 patch" || true
+          git push
