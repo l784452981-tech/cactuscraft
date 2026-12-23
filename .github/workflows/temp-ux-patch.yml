@@ -1,0 +1,76 @@
+name: Temp UX patch
+on:
+  push:
+    paths:
+      - '.github/workflows/temp-ux-patch.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: temp-ux-patch
+jobs:
+  patch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - name: Download, unzip and run UX patch at repo root
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/uxpatch
+          gh release download ux-patch-temp-2026-12-23 --pattern 'patch-ux-final-2026-12-23.zip' --dir /tmp/uxpatch --clobber
+          unzip -l /tmp/uxpatch/patch-ux-final-2026-12-23.zip
+          unzip -o /tmp/uxpatch/patch-ux-final-2026-12-23.zip -d .
+          if [ ! -f patch_ux_final.py ]; then
+            found="$(find . -name patch_ux_final.py -not -path './.git/*' | head -n 1)"
+            test -n "$found"
+            cp "$found" ./patch_ux_final.py
+          fi
+          ls -l patch_ux_final.py
+          python3 patch_ux_final.py
+          rm -f patch_ux_final.py
+          python3 - <<'PY'
+          import subprocess, os
+          out = subprocess.check_output(['git','status','--porcelain'], text=True)
+          print(out)
+          for line in out.splitlines():
+              path = line[3:].strip().strip('"')
+              if ' -> ' in path:
+                  path = path.split(' -> ')[-1]
+              if line.startswith('??') and not path.lower().endswith('.html'):
+                  if os.path.isfile(path):
+                      os.remove(path)
+                      print('removed extracted non-HTML', path)
+          PY
+          git status --porcelain
+      - name: Local regression gate
+        run: python3 tools/regression/regression_check.py --local .
+      - name: Verify HTML-only, commit, push, delete temp release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import subprocess, sys
+          out = subprocess.check_output(['git','status','--porcelain'], text=True)
+          print(out)
+          bad=[]; html=0
+          for line in out.splitlines():
+              path=line[3:].strip().strip('"')
+              if ' -> ' in path: path=path.split(' -> ')[-1]
+              if path.lower().endswith('.html'): html+=1
+              else: bad.append(path)
+          print(f'html_changed={html} bad={bad}')
+          if bad or html==0: sys.exit('ABORT: non-HTML changes or no HTML changes')
+          PY
+          git rm .github/workflows/temp-ux-patch.yml
+          git add -A
+          git diff --cached --stat
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Deploy UX patch'
+          git push origin HEAD:main
+          gh release delete ux-patch-temp-2026-12-23 --yes --cleanup-tag
