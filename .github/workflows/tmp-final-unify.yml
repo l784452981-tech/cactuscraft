@@ -1,0 +1,33 @@
+name: tmp-final-unify
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Apply patch
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh release download tmp-final-unify-20261225-1729 --pattern 'final-unify-patch.zip' --dir /tmp --clobber
+          rm -rf /tmp/patch && mkdir -p /tmp/patch
+          unzip -o /tmp/final-unify-patch.zip -d /tmp/patch
+          echo '--- patch contents ---'
+          find /tmp/patch -type f | sort
+          entries=$(find /tmp/patch -mindepth 1 -maxdepth 1 | wc -l)
+          only=$(find /tmp/patch -mindepth 1 -maxdepth 1 -type d | head -n 1)
+          if [ "$entries" -eq 1 ] && [ -n "$only" ]; then src="$only"; else src=/tmp/patch; fi
+          echo "source: $src"
+          cp -a "$src"/. .
+          rm -f .github/workflows/tmp-final-unify.yml
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -A
+          git status --short
+          git diff --cached --stat
+          git commit -m 'Apply final unify patch'
+          git push origin HEAD:main
