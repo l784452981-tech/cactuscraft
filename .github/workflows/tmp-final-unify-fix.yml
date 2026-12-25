@@ -1,0 +1,29 @@
+name: tmp-final-unify-fix
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Download and apply patch
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -e
+          gh release download tmp-final-unify-fix-20261225-1746 --pattern 'final-unify-fix-patch.zip' --dir /tmp/patch
+          ls -la /tmp/patch
+          unzip -l /tmp/patch/final-unify-fix-patch.zip
+          unzip -o /tmp/patch/final-unify-fix-patch.zip -d .
+          rm -f .github/workflows/tmp-final-unify-fix.yml
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git status --short
+          if git diff --cached --quiet; then echo "No changes"; exit 1; fi
+          git commit -m "Apply final unify fix patch"
+          git push origin main
