@@ -1,0 +1,43 @@
+name: temp-fix-ga4
+on:
+  push:
+    paths:
+      - '.github/workflows/temp-fix-ga4.yml'
+permissions:
+  contents: write
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Remove duplicate GA tag, keep consent GA4
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import pathlib, re
+          pat=re.compile(r"<!-- Google tag \(gtag\.js\) -->\s*<script async src=\"https://www\.googletagmanager\.com/gtag/js\?id=G-0EVX7J0R6T\"></script>\s*<script>.*?gtag\('config', 'G-0EVX7J0R6T'\);\s*</script>\n?", re.S)
+          changed=[]
+          for p in pathlib.Path('.').rglob('*.html'):
+              if '.git' in p.parts: continue
+              s=p.read_text(errors='ignore')
+              n=pat.sub('',s)
+              if n!=s:
+                  p.write_text(n); changed.append(str(p))
+          print('cleaned',len(changed),changed[:10])
+          PY
+          ! grep -rq "G-0EVX7J0R6T" --include='*.html' .
+          grep -q "G-SMEY2T2NWW1" index.html
+          grep -q "G-SMEY2T2NWW1" cozy-winter-coloring-pages/index.html
+          grep -qi "74" index.html
+          test -f cozy-winter-coloring-pages/Cozy-Winter-A4.pdf
+          test -f cozy-winter-coloring-pages/Cozy-Winter-US-Letter.pdf
+      - name: Commit cleanup and remove temp workflow
+        run: |
+          set -euo pipefail
+          rm -f .github/workflows/temp-fix-ga4.yml
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git status --short | head -120
+          git commit -m "Remove duplicate GA tag, keep consent GA4 G-SMEY2T2NWW1"
+          git push
