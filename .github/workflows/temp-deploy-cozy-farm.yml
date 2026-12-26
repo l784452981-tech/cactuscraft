@@ -26,7 +26,7 @@ jobs:
           COUNT=$(grep -o '<article' index.html | wc -l | tr -d ' ')
           echo "homepage articles/packs: $COUNT"
           grep -io 'cozy[^<]*farm[^<]*' index.html | head -5 || true
-          test "$COUNT" = "72"
+          test "$COUNT" = "73"
           FARM_DIRS=$(find . -maxdepth 1 -type d -iname '*farm*' ! -name 'farm-animals-coloring-pages' -printf '%f\n')
           echo "farm dirs: $FARM_DIRS"
           test -n "$FARM_DIRS"
