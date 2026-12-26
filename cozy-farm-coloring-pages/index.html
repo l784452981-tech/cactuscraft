@@ -1,0 +1,109 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Free Cozy Farm Coloring Pages | CACTUSCRAFT</title>
+<script>
+/* Cactuscraft consent V4.1: GA4 loads only after explicit Accept. Default denied.
+   Withdraw -> re-Accept on the same page resumes GA (ga-disable cleared +
+   consent update) without reloading the script or repeating page_view. */
+window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
+gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',wait_for_update:500});
+(function(){
+var KEY='cactuscraft-consent',GA_ID='G-SMEY2T2NW1',loaded=false,active=false,lastDownload={};
+function choice(){try{return localStorage.getItem(KEY);}catch(e){return null;}}
+function save(v){try{localStorage.setItem(KEY,v);}catch(e){}}
+function grantGA(){
+ window['ga-disable-'+GA_ID]=false;
+ gtag('consent','update',{analytics_storage:'granted',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
+ active=true;
+ if(loaded)return;
+ loaded=true;
+ var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id='+GA_ID;document.head.appendChild(s);
+ gtag('js',new Date());
+ gtag('config',GA_ID,{allow_google_signals:false,allow_ad_personalization_signals:false});
+}
+function clearGACookies(){
+ document.cookie.split(';').forEach(function(c){var n=c.split('=')[0].trim();
+  if(n==='_ga'||n.indexOf('_ga_')===0||n==='_gid'||n==='_gat'){
+   var exp='=;expires=Thu, 01 Jan 1970 00:00:00 GMT;path=/';
+   document.cookie=n+exp;document.cookie=n+exp+';domain='+location.hostname;
+   document.cookie=n+exp+';domain=.'+location.hostname;}});
+}
+function stopGA(){
+ active=false;
+ window['ga-disable-'+GA_ID]=true;
+ gtag('consent','update',{analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
+ clearGACookies();
+}
+function banner(){
+ if(document.getElementById('cc-consent'))return;
+ var d=document.createElement('div');d.id='cc-consent';d.setAttribute('role','dialog');
+ d.setAttribute('aria-label','Cookie consent');
+ d.style.cssText='position:fixed;left:12px;right:12px;bottom:12px;z-index:9999;max-width:640px;margin:0 auto;background:#fff;color:#234638;border:1px solid #cfd8d2;border-radius:14px;box-shadow:0 8px 30px rgba(0,0,0,.18);padding:16px 18px;font-family:inherit;font-size:15px;line-height:1.5';
+ var btn='flex:1;min-width:130px;min-height:44px;border:1px solid #234638;border-radius:10px;background:#234638;color:#fff;font-size:15px;cursor:pointer';
+ d.innerHTML='<p style="margin:0 0 12px">We use Google Analytics cookies only if you accept, to understand which free printables families use. No analytics cookies are set before you choose, and downloads work either way. See our <a href="/privacy-policy/" style="color:#234638;text-decoration:underline">Privacy Policy</a>.</p>'
+ +'<div style="display:flex;gap:10px;flex-wrap:wrap">'
+ +'<button id="cc-accept" type="button" style="'+btn+'">Accept</button>'
+ +'<button id="cc-reject" type="button" style="'+btn+'">Reject</button></div>';
+ document.body.appendChild(d);
+ document.getElementById('cc-accept').addEventListener('click',function(){save('granted');d.remove();grantGA();});
+ document.getElementById('cc-reject').addEventListener('click',function(){save('denied');d.remove();stopGA();});
+}
+document.addEventListener('DOMContentLoaded',function(){
+ document.querySelectorAll('[data-cookie-settings]').forEach(function(a){
+  a.addEventListener('click',function(e){e.preventDefault();banner();});});
+ if(choice()==='granted')grantGA();
+ else if(choice()!=='denied')banner();
+});
+document.addEventListener('click',function(e){
+ if(choice()!=='granted'||!loaded||!active||window['ga-disable-'+GA_ID])return;
+ var a=e.target.closest('a[href]');if(!a||e.__ccDownloadTracked)return;
+ var href=a.getAttribute('href')||'',url;
+ try{url=new URL(href,location.href);}catch(err){return;}
+ var path=url.pathname.toLowerCase();
+ var isDownload=(url.hostname==='drive.google.com'&&path.indexOf('/file/')===0)||path.indexOf('/pdfs/')!==-1||/\.pdf$/.test(path);
+ if(!isDownload)return;
+ e.__ccDownloadTracked=true;
+ var now=Date.now();
+ if(lastDownload[a.href]&&now-lastDownload[a.href]<1500)return;
+ lastDownload[a.href]=now;
+ var pack=a.getAttribute('data-pack-name')||'';
+ if(!pack){var card=a.closest('.card');var title=card?card.querySelector('h2'):document.getElementById('modalTitle');var h1=document.querySelector('h1');pack=title?title.textContent.trim():(h1?h1.textContent.trim().replace(/^Free\s+/,'').replace(/\s+Coloring Pages$/,''):document.title);}
+ gtag('event','download_click',{pack_name:pack,link_url:a.href,link_text:a.textContent.trim(),transport_type:'beacon'});
+});
+})();
+</script>
+<meta name="description" content="Download 5 free cozy farm coloring pages featuring cute farm animals, a tractor, a barn, a duck pond and a pumpkin patch. Printable A4 and US Letter PDFs.">
+<link rel="canonical" href="https://cactuscraft.art/cozy-farm-coloring-pages/">
+<meta property="og:url" content="https://cactuscraft.art/cozy-farm-coloring-pages/">
+<meta property="og:title" content="Free Cozy Farm Coloring Pages | CACTUSCRAFT">
+<meta property="og:description" content="Download 5 free cozy farm coloring pages featuring cute farm animals, a tractor, a barn, a duck pond and a pumpkin patch. Printable A4 and US Letter PDFs.">
+<meta property="og:image" content="https://cactuscraft.art/cozy-farm-coloring-pages/images/cozy-farm-cover.webp">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Free Cozy Farm Coloring Pages | CACTUSCRAFT", "description": "Download 5 free cozy farm coloring pages featuring cute farm animals, a tractor, a barn, a duck pond and a pumpkin patch. Printable A4 and US Letter PDFs.", "url": "https://cactuscraft.art/cozy-farm-coloring-pages/", "image": ["https://cactuscraft.art/cozy-farm-coloring-pages/images/cozy-farm-cover.webp", "https://cactuscraft.art/cozy-farm-coloring-pages/images/bear-driving-tractor-coloring-page.webp", "https://cactuscraft.art/cozy-farm-coloring-pages/images/bunny-harvesting-carrots-coloring-page.webp", "https://cactuscraft.art/cozy-farm-coloring-pages/images/cozy-farm-barn-windmill-coloring-page.webp", "https://cactuscraft.art/cozy-farm-coloring-pages/images/duck-family-farm-pond-coloring-page.webp", "https://cactuscraft.art/cozy-farm-coloring-pages/images/sheep-pumpkin-wheelbarrow-coloring-page.webp"]}</script>
+<style>body{font-family:system-ui,sans-serif;margin:0;color:#234638;background:#fff}main{max-width:760px;margin:auto;padding:20px;text-align:center}img{max-width:100%;height:auto;border-radius:12px}.cover{width:min(320px,80vw)}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}@media(max-width:600px){.grid{grid-template-columns:repeat(2,1fr)}}figure{margin:0}.dl{display:inline-block;background:#234638;color:#fff;padding:14px 22px;border-radius:999px;text-decoration:none;margin:6px;min-height:48px;box-sizing:border-box}p{text-align:left;line-height:1.6}</style><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet"><style>/* Detail visual unify 2026-12-25: homepage cream/font/deep-green */
+body{font-family:'Nunito',system-ui,sans-serif;background:#FAF3E7;color:#3A3632}
+h1,h2,h3{font-family:'Quicksand','Nunito',sans-serif;color:#234638}
+a,a:visited{color:#234638}
+a.btn,a.btn:visited,a.dl,a.dl:visited{color:#fff;background:#234638}
+img{background:#fff}
+</style><style>/* Cozy 5-page: cover white trim + preview 3+2 / 2+2+1 centered */
+.cover{display:block;margin:0 auto;width:min(320px,80vw);aspect-ratio:40/53;object-fit:cover;object-position:center;background:transparent}
+.grid{display:grid;grid-template-columns:repeat(6,1fr);gap:10px}
+.grid figure{grid-column:span 2;margin:0}
+.grid figure:nth-child(4){grid-column:2/span 2}
+.grid figure:nth-child(5){grid-column:4/span 2}
+.grid img{width:100%;height:auto;display:block;background:transparent}
+@media(max-width:600px){.grid{grid-template-columns:repeat(4,1fr)}.grid figure{grid-column:span 2}.grid figure:nth-child(4){grid-column:span 2}.grid figure:nth-child(5){grid-column:2/span 2}}
+</style></head>
+<body><main><p style="text-align:left"><a href="/">← Cactuscraft</a></p>
+<h1>Free Cozy Farm Coloring Pages</h1><p style="text-align:center">5 printable pages · Ages 5–8 · Free PDF</p>
+<img fetchpriority="high" loading="eager" width="1600" height="2263" class="cover" src="images/cozy-farm-cover.webp?v=20261226" alt="Partially colored cozy farm coloring page with a cute duck family">
+<div><a class="dl" href="Cozy-Farm-A4.pdf" download data-pack-name="Cozy Farm">Free PDF Download (A4)</a><a class="dl" href="Cozy-Farm-US-Letter.pdf" download data-pack-name="Cozy Farm">Free PDF Download (US Letter)</a></div>
+<h2>Preview All 5 Pages</h2><div class="grid"><figure><img width="800" height="1132" src="images/bear-driving-tractor-coloring-page.webp?v=20261226" alt="Cute bear driving a tractor coloring page" loading="lazy"></figure>
+<figure><img width="800" height="1132" src="images/bunny-harvesting-carrots-coloring-page.webp?v=20261226" alt="Cute bunny harvesting carrots coloring page" loading="lazy"></figure>
+<figure><img width="800" height="1132" src="images/cozy-farm-barn-windmill-coloring-page.webp?v=20261226" alt="Cozy farm barn and windmill coloring page" loading="lazy"></figure>
+<figure><img width="800" height="1132" src="images/duck-family-farm-pond-coloring-page.webp?v=20261226" alt="Cute duck family swimming in a farm pond coloring page" loading="lazy"></figure>
+<figure><img width="800" height="1132" src="images/sheep-pumpkin-wheelbarrow-coloring-page.webp?v=20261226" alt="Cute sheep with a pumpkin wheelbarrow coloring page" loading="lazy"></figure>
+</div>
+<h2>About This Pack</h2><p>Visit a cozy farm with cute animal friends! This printable coloring pack features a bear driving a tractor, a bunny harvesting carrots, a charming barn and windmill, a duck family swimming in a farm pond and a sheep with a pumpkin wheelbarrow. Perfect for kids who love farm animals and peaceful countryside scenes.</p>
+<h2>What's Included</h2><p>5 black-and-white coloring pages in A4 and US Letter PDF formats. Print at actual size on A4, or fit to page on US Letter.</p>
+<h2>You May Also Like</h2><p style="text-align:center"><a href="/cozy-garden-coloring-pages/">Cozy Garden</a> · <a href="/animal-camping-vol01-coloring-pages/">Cozy Camping</a> · <a href="/cozy-animal-library-vol01-coloring-pages/">Cozy Library</a> · <a href="/cozy-valentines-day-coloring-pages/">Cozy Valentine’s Day</a></p><footer><p style="text-align:center"><a href="/about/">About</a> · <a href="/contact/">Contact</a> · <a href="/privacy-policy/">Privacy Policy</a> · <a href="/terms/">Terms</a> · <a href="/coloring-guide/">Coloring Guide</a></p><p style="text-align:center">Cactuscraft by Cactuscat</p></footer></main></body></html>
