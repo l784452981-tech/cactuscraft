@@ -16,15 +16,16 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          set -euo pipefail
+          set -eu
           gh release download tmp-cozy-farm-20261226-1848 --pattern 'cozy-farm-deploy.zip' --dir /tmp/pkg
           unzip -l /tmp/pkg/cozy-farm-deploy.zip
           unzip -o /tmp/pkg/cozy-farm-deploy.zip -d .
           if [ -f _deploy_sitemaps.py ]; then python3 _deploy_sitemaps.py; rm -f _deploy_sitemaps.py; fi
           echo "changed files:"
           git status --short
-          COUNT=$(grep -o 'class="pack-card"' index.html | wc -l | tr -d ' ')
-          echo "homepage pack links: $COUNT"
+          COUNT=$(grep -o '<article' index.html | wc -l | tr -d ' ')
+          echo "homepage articles/packs: $COUNT"
+          grep -io 'cozy[^<]*farm[^<]*' index.html | head -5 || true
           test "$COUNT" = "72"
           FARM_DIRS=$(find . -maxdepth 1 -type d -iname '*farm*' ! -name 'farm-animals-coloring-pages' -printf '%f\n')
           echo "farm dirs: $FARM_DIRS"
