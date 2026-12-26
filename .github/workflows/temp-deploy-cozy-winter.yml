@@ -1,0 +1,77 @@
+name: temp-deploy-cozy-winter
+on:
+  push:
+    paths:
+      - '.github/workflows/temp-deploy-cozy-winter.yml'
+permissions:
+  contents: write
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Download and apply cozy winter package
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          gh release download tmp-cozy-winter-20261227-0413 --pattern 'cozy-winter-deploy.zip' --dir /tmp/pkg
+          unzip -l /tmp/pkg/cozy-winter-deploy.zip | head -100
+          mkdir -p /tmp/unpacked
+          unzip -o /tmp/pkg/cozy-winter-deploy.zip -d /tmp/unpacked
+          if [ -d /tmp/unpacked/cozy-winter-deploy ]; then SRC=/tmp/unpacked/cozy-winter-deploy; else SRC=/tmp/unpacked; fi
+          echo "SRC=$SRC"
+          find "$SRC" -maxdepth 2 -type f | sort | head -100
+          rsync -a --exclude='.git/' --exclude='.github/workflows/temp-deploy-cozy-winter.yml' "$SRC"/ ./
+      - name: Ensure GA4 on all HTML pages
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import pathlib
+          GA="""<!-- Google tag (gtag.js) -->
+          <script async src="https://www.googletagmanager.com/gtag/js?id=G-0EVX7J0R6T"></script>
+          <script>
+            window.dataLayer = window.dataLayer || [];
+            function gtag(){dataLayer.push(arguments);}
+            gtag('js', new Date());
+            gtag('config', 'G-0EVX7J0R6T');
+          </script>"""
+          changed=[]
+          for p in pathlib.Path('.').rglob('*.html'):
+              if '.git' in p.parts: continue
+              s=p.read_text(errors='ignore')
+              if 'G-0EVX7J0R6T' not in s and '</head>' in s:
+                  p.write_text(s.replace('</head>', GA+'\n</head>',1))
+                  changed.append(str(p))
+          print('GA4 injected:', changed)
+          PY
+      - name: Verify cozy winter deploy
+        run: |
+          set -euo pipefail
+          grep -qi "cozy winter" index.html
+          grep -q "G-0EVX7J0R6T" index.html
+          COUNT=$(grep -oi '<article' index.html | wc -l || true)
+          echo "homepage articles=$COUNT"
+          test "$COUNT" -ge 74
+          echo "winter pages:"
+          find . -path '*winter*' -name 'index.html' -print
+          test -n "$(find . -path '*winter*' -name 'index.html' -print -quit)"
+          WINTER_PAGE=$(find . -path '*winter*' -name 'index.html' -print | head -1)
+          grep -q "G-0EVX7J0R6T" "$WINTER_PAGE"
+          echo "winter pdfs:"
+          find . -iname '*winter*.pdf' -print
+          test -n "$(find . -iname '*winter*.pdf' -print -quit)"
+          if [ -f sitemap.xml ]; then grep -qi "winter" sitemap.xml; fi
+      - name: Commit deploy and remove temp workflow
+        run: |
+          set -euo pipefail
+          rm -f .github/workflows/temp-deploy-cozy-winter.yml
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git status --short
+          if git diff --cached --quiet; then echo "No changes"; exit 0; fi
+          git commit -m "Deploy cozy winter pack (74 packs)"
+          git push
