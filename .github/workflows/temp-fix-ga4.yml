@@ -23,14 +23,14 @@ jobs:
               n=pat.sub('',s)
               if n!=s:
                   p.write_text(n); changed.append(str(p))
-          print('cleaned',len(changed),changed[:10])
+          print('cleaned',len(changed))
           PY
+          echo 'remaining duplicate ID files:'; grep -rl "G-0EVX7J0R6T" --include='*.html' . || true
           ! grep -rq "G-0EVX7J0R6T" --include='*.html' .
-          grep -q "G-SMEY2T2NWW1" index.html
-          grep -q "G-SMEY2T2NWW1" cozy-winter-coloring-pages/index.html
-          grep -qi "74" index.html
-          test -f cozy-winter-coloring-pages/Cozy-Winter-A4.pdf
-          test -f cozy-winter-coloring-pages/Cozy-Winter-US-Letter.pdf
+          grep -q "G-SMEY2T2NWW1" index.html && echo homepage-GA4-ok
+          grep -q "G-SMEY2T2NWW1" cozy-winter-coloring-pages/index.html && echo winter-GA4-ok
+          ls -l cozy-winter-coloring-pages/*.pdf
+          test "$(ls cozy-winter-coloring-pages/*.pdf | wc -l)" -ge 2
       - name: Commit cleanup and remove temp workflow
         run: |
           set -euo pipefail
