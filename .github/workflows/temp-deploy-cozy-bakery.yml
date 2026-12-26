@@ -1,0 +1,68 @@
+name: temp-deploy-cozy-bakery
+on:
+  push:
+    paths:
+      - '.github/workflows/temp-deploy-cozy-bakery.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Download release ZIP and deploy incrementally
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -eu
+          mkdir -p /tmp/pkg
+          gh release download tmp-cozy-bakery-20261226-2350 --pattern 'cozy-bakery-deploy.zip' --dir /tmp/pkg
+          ls -lh /tmp/pkg/cozy-bakery-deploy.zip
+          unzip -l /tmp/pkg/cozy-bakery-deploy.zip | head -100
+          unzip -o /tmp/pkg/cozy-bakery-deploy.zip -d .
+          if [ -f _deploy_sitemaps.py ]; then python3 _deploy_sitemaps.py; rm -f _deploy_sitemaps.py; fi
+          echo '=== git status ==='
+          git status --short
+          COUNT=$(grep -o '<article' index.html | wc -l | tr -d ' ')
+          echo "Homepage articles: $COUNT (packs = articles - 1)"
+          grep -i 'cozy bakery' index.html | head -5 || true
+          test "$COUNT" -ge 73
+          BAKERY_DIRS=$(find . -maxdepth 1 -type d -iname '*bakery*' -printf '%f\n')
+          echo "Bakery dirs: $BAKERY_DIRS"
+          test -n "$BAKERY_DIRS"
+          export GA_ID=$(grep -oE 'G-[A-Z0-9]{6,}' index.html | head -1)
+          echo "GA4 ID: $GA_ID"
+          test -n "$GA_ID"
+          for d in $BAKERY_DIRS; do
+            f="$d/index.html"
+            echo "--- $f"
+            grep -oiE '<title>[^<]*</title>' "$f" | head -1 || true
+            grep -oiE '<h1[^>]*>[^<]*</h1>' "$f" | head -1 || true
+            if ! grep -q "$GA_ID" "$f"; then
+              python3 -c 'import os,sys; p=sys.argv[1]; g=os.environ["GA_ID"]; s=open(p).read(); snip="<script async src=\"https://www.googletagmanager.com/gtag/js?id="+g+"\"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag(\"js\",new Date());gtag(\"config\",\""+g+"\");</script>"; open(p,"w").write(s.replace("</head>",snip+"</head>",1))' "$f"
+              echo "GA4 injected into $f"
+            fi
+            grep -q "$GA_ID" "$f" && echo "GA4 OK $f"
+            grep -oiE 'href="[^"]+\.pdf[^"]*"' "$f" | head -5 || true
+          done
+          echo '=== Bakery PDFs ==='
+          find . -iname '*bakery*.pdf' -exec ls -lh {} \;
+          test -n "$(find . -iname '*bakery*.pdf' -print -quit)"
+          echo '=== Sitemap / GSC / Bing ==='
+          echo -n 'Sitemap URLs: '; grep -c '<loc>' sitemap.xml || true
+          grep -i bakery sitemap.xml | head -10 || true
+          ls -1 google*.html BingSiteAuth.xml 2>/dev/null || true
+          grep -iE 'msvalidate|google-site-verification' index.html | head -5 || true
+          cat robots.txt 2>/dev/null | head -20 || true
+          rm -f .github/workflows/temp-deploy-cozy-bakery.yml
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -A
+          git status --short
+          if git diff --cached --quiet; then echo 'No changes'; exit 0; fi
+          git commit -m 'Deploy cozy bakery pack (73 packs)'
+          git push origin main
+          echo "Deploy commit: $(git rev-parse HEAD)"
