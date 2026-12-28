@@ -66,19 +66,6 @@
     <image:image><image:loc>https://cactuscraft.art/images/coloring-pages/clownfish-in-anemone-ocean-animal-coloring-page.jpg</image:loc></image:image>
   </url>
   <url>
-    <loc>https://cactuscraft.art/farm-animals-coloring-pages/</loc>
-    <image:image><image:loc>https://cactuscraft.art/images/coloring-pages/calf-drinking-bottle-farm-animal-coloring-page.jpg</image:loc></image:image>
-    <image:image><image:loc>https://cactuscraft.art/images/coloring-pages/piglet-flower-in-mud-farm-animal-coloring-page.jpg</image:loc></image:image>
-    <image:image><image:loc>https://cactuscraft.art/images/coloring-pages/chick-holding-egg-farm-animal-coloring-page.jpg</image:loc></image:image>
-    <image:image><image:loc>https://cactuscraft.art/images/coloring-pages/lamb-holding-yarn-ball-farm-animal-coloring-page.jpg</image:loc></image:image>
-    <image:image><image:loc>https://cactuscraft.art/images/coloring-pages/pony-holding-apple-farm-animal-coloring-page.jpg</image:loc></image:image>
-    <image:image><image:loc>https://cactuscraft.art/images/coloring-pages/goat-holding-sunflower-farm-animal-coloring-page.jpg</image:loc></image:image>
-    <image:image><image:loc>https://cactuscraft.art/images/coloring-pages/duckling-leaf-umbrella-rain-farm-animal-coloring-page.jpg</image:loc></image:image>
-    <image:image><image:loc>https://cactuscraft.art/images/coloring-pages/donkey-basket-carrots-farm-animal-coloring-page.jpg</image:loc></image:image>
-    <image:image><image:loc>https://cactuscraft.art/images/coloring-pages/rooster-in-front-of-sun-farm-animal-coloring-page.jpg</image:loc></image:image>
-    <image:image><image:loc>https://cactuscraft.art/images/coloring-pages/alpaca-wearing-scarf-farm-animal-coloring-page.jpg</image:loc></image:image>
-  </url>
-  <url>
     <loc>https://cactuscraft.art/pets-coloring-pages/</loc>
     <image:image><image:loc>https://cactuscraft.art/images/coloring-pages/kitten-bow-yarn-ball-pet-coloring-page.jpg</image:loc></image:image>
     <image:image><image:loc>https://cactuscraft.art/images/coloring-pages/puppy-holding-bone-pet-coloring-page.jpg</image:loc></image:image>
@@ -692,5 +679,14 @@
     <image:image><image:loc>https://cactuscraft.art/cozy-birthday-coloring-pages/images/cozy-birthday-kitten-gift-coloring-page.webp</image:loc></image:image>
     <image:image><image:loc>https://cactuscraft.art/cozy-birthday-coloring-pages/images/cozy-birthday-dessert-table-coloring-page.webp</image:loc></image:image>
     <image:image><image:loc>https://cactuscraft.art/cozy-birthday-coloring-pages/images/cozy-birthday-animal-friends-coloring-page.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://cactuscraft.art/cozy-new-year-coloring-pages/</loc>
+    <image:image><image:loc>https://cactuscraft.art/cozy-new-year-coloring-pages/images/cozy-new-year-coloring-pages-cover.webp</image:loc></image:image>
+    <image:image><image:loc>https://cactuscraft.art/cozy-new-year-coloring-pages/images/new-year-bunny-star-decoration-coloring-page.webp</image:loc></image:image>
+    <image:image><image:loc>https://cactuscraft.art/cozy-new-year-coloring-pages/images/new-year-kitten-wishes-coloring-page.webp</image:loc></image:image>
+    <image:image><image:loc>https://cactuscraft.art/cozy-new-year-coloring-pages/images/new-year-bear-baking-cookies-coloring-page.webp</image:loc></image:image>
+    <image:image><image:loc>https://cactuscraft.art/cozy-new-year-coloring-pages/images/new-year-fox-sparkler-coloring-page.webp</image:loc></image:image>
+    <image:image><image:loc>https://cactuscraft.art/cozy-new-year-coloring-pages/images/new-year-animal-friends-sunrise-coloring-page.webp</image:loc></image:image>
   </url>
 </urlset>
