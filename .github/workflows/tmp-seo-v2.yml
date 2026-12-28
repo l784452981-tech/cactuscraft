@@ -7,20 +7,16 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Deploy SEO V2 fix
+      - name: Diagnose patch
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -e
           gh release download tmp-seo-v2-20261229-0312 --pattern 'seo-v2-technical-fix-deploy-2026-12-29.zip' --clobber
           unzip -o seo-v2-technical-fix-deploy-2026-12-29.zip
-          ls -la
-          python3 patch_site.py
-          rm -f patch_site.py seo-v2-technical-fix-deploy-2026-12-29.zip
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A
-          git status --short
-          git commit -m "SEO V2 technical fix"
-          git push
-          gh release delete tmp-seo-v2-20261229-0312 --yes --cleanup-tag || true
+          unzip -l seo-v2-technical-fix-deploy-2026-12-29.zip
+          echo ===PATCH===
+          cat patch_site.py
+          echo ===INDEX-CONTEXT===
+          grep -n -C 3 'No packs found' index.html || true
+          grep -n 'favicon\|canonical\|empty' index.html | head -50 || true
