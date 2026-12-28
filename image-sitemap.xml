@@ -366,19 +366,6 @@
   </url>
 
   <url>
-    <loc>https://cactuscraft.art/winter-coloring-pages/</loc>
-    <image:image><image:loc>https://cactuscraft.art/images/coloring-pages/snowman-earmuffs-scarf-steaming-mug-winter-coloring-page.jpg</image:loc></image:image>
-    <image:image><image:loc>https://cactuscraft.art/images/coloring-pages/polar-bear-cub-knit-hat-ice-floe-winter-coloring-page.jpg</image:loc></image:image>
-    <image:image><image:loc>https://cactuscraft.art/images/coloring-pages/penguin-sliding-scarf-ice-chunks-winter-coloring-page.jpg</image:loc></image:image>
-    <image:image><image:loc>https://cactuscraft.art/images/coloring-pages/fox-sitting-snowflakes-winter-coloring-page.jpg</image:loc></image:image>
-    <image:image><image:loc>https://cactuscraft.art/images/coloring-pages/owl-scarf-perched-branch-winter-coloring-page.jpg</image:loc></image:image>
-    <image:image><image:loc>https://cactuscraft.art/images/coloring-pages/bunny-sweater-holding-snowball-winter-coloring-page.jpg</image:loc></image:image>
-    <image:image><image:loc>https://cactuscraft.art/images/coloring-pages/hedgehog-scarf-mittens-winter-coloring-page.jpg</image:loc></image:image>
-    <image:image><image:loc>https://cactuscraft.art/images/coloring-pages/seal-ice-floe-small-fish-winter-coloring-page.jpg</image:loc></image:image>
-    <image:image><image:loc>https://cactuscraft.art/images/coloring-pages/husky-puppy-pulling-sled-winter-coloring-page.jpg</image:loc></image:image>
-    <image:image><image:loc>https://cactuscraft.art/images/coloring-pages/reindeer-head-scarf-snowflakes-winter-coloring-page.jpg</image:loc></image:image>
-  </url>
-  <url>
     <loc>https://cactuscraft.art/woodland-animals-coloring-pages/</loc>
     <image:image><image:loc>https://cactuscraft.art/images/coloring-pages/fox-holding-spotted-mushroom-woodland-animal-coloring-page.jpg</image:loc></image:image>
     <image:image><image:loc>https://cactuscraft.art/images/coloring-pages/bear-honey-pot-bee-woodland-animal-coloring-page.jpg</image:loc></image:image>
@@ -696,5 +683,14 @@
     <image:image><image:loc>https://cactuscraft.art/cozy-spring-coloring-pages/images/bear-spring-picnic-coloring-page.webp</image:loc></image:image>
     <image:image><image:loc>https://cactuscraft.art/cozy-spring-coloring-pages/images/spring-cottage-coloring-page.webp</image:loc></image:image>
     <image:image><image:loc>https://cactuscraft.art/cozy-spring-coloring-pages/images/fox-butterflies-coloring-page.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://cactuscraft.art/cozy-birthday-coloring-pages/</loc>
+    <image:image><image:loc>https://cactuscraft.art/cozy-birthday-coloring-pages/images/cozy-birthday-coloring-pages-cover.webp</image:loc></image:image>
+    <image:image><image:loc>https://cactuscraft.art/cozy-birthday-coloring-pages/images/cozy-birthday-bunny-cake-coloring-page.webp</image:loc></image:image>
+    <image:image><image:loc>https://cactuscraft.art/cozy-birthday-coloring-pages/images/cozy-birthday-bear-balloons-coloring-page.webp</image:loc></image:image>
+    <image:image><image:loc>https://cactuscraft.art/cozy-birthday-coloring-pages/images/cozy-birthday-kitten-gift-coloring-page.webp</image:loc></image:image>
+    <image:image><image:loc>https://cactuscraft.art/cozy-birthday-coloring-pages/images/cozy-birthday-dessert-table-coloring-page.webp</image:loc></image:image>
+    <image:image><image:loc>https://cactuscraft.art/cozy-birthday-coloring-pages/images/cozy-birthday-animal-friends-coloring-page.webp</image:loc></image:image>
   </url>
 </urlset>
