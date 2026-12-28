@@ -1,0 +1,29 @@
+name: tmp-cozy-new-year-20261229-0222
+on:
+  push:
+    paths:
+      - '.github/workflows/tmp-cozy-new-year-20261229-0222.yml'
+permissions:
+  contents: write
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download, unzip, patch and commit
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euxo pipefail
+          gh release download tmp-cozy-new-year-20261229-0222 --pattern 'cozy-new-year-deploy-2026-12-29.zip' --clobber
+          unzip -o cozy-new-year-deploy-2026-12-29.zip -d .
+          ls -la
+          python3 patch_site.py
+          rm -f patch_site.py cozy-new-year-deploy-2026-12-29.zip .github/workflows/tmp-cozy-new-year-20261229-0222.yml
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -A
+          git status --short
+          git diff --cached --stat
+          git commit -m 'Add Cozy New Year coloring pages replacing Farm Animals'
+          git push
