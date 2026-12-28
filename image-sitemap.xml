@@ -364,19 +364,6 @@
     <image:image><image:loc>https://cactuscraft.art/images/coloring-pages/sloth-hanging-branch-two-flowers-safari-animal-coloring-page.jpg</image:loc></image:image>
     <image:image><image:loc>https://cactuscraft.art/images/coloring-pages/parrot-perched-on-pineapple-safari-animal-coloring-page.jpg</image:loc></image:image>
   </url>
-  <url>
-    <loc>https://cactuscraft.art/spring-coloring-pages/</loc>
-    <image:image><image:loc>https://cactuscraft.art/images/coloring-pages/bunny-holding-tulip-spring-coloring-page.jpg</image:loc></image:image>
-    <image:image><image:loc>https://cactuscraft.art/images/coloring-pages/chick-flower-crown-spring-coloring-page.jpg</image:loc></image:image>
-    <image:image><image:loc>https://cactuscraft.art/images/coloring-pages/lamb-flower-near-ear-spring-coloring-page.jpg</image:loc></image:image>
-    <image:image><image:loc>https://cactuscraft.art/images/coloring-pages/butterfly-spotted-wings-spring-coloring-page.jpg</image:loc></image:image>
-    <image:image><image:loc>https://cactuscraft.art/images/coloring-pages/ladybug-spotted-shell-on-leaf-spring-coloring-page.jpg</image:loc></image:image>
-    <image:image><image:loc>https://cactuscraft.art/images/coloring-pages/frog-lily-pad-lotus-flower-spring-coloring-page.jpg</image:loc></image:image>
-    <image:image><image:loc>https://cactuscraft.art/images/coloring-pages/bee-holding-flower-spring-coloring-page.jpg</image:loc></image:image>
-    <image:image><image:loc>https://cactuscraft.art/images/coloring-pages/snail-flowers-on-shell-spring-coloring-page.jpg</image:loc></image:image>
-    <image:image><image:loc>https://cactuscraft.art/images/coloring-pages/chick-nest-two-eggs-flower-spring-coloring-page.jpg</image:loc></image:image>
-    <image:image><image:loc>https://cactuscraft.art/images/coloring-pages/watering-can-bouquet-flowers-spring-coloring-page.jpg</image:loc></image:image>
-  </url>
 
   <url>
     <loc>https://cactuscraft.art/winter-coloring-pages/</loc>
@@ -700,5 +687,14 @@
     <image:image><image:loc>https://cactuscraft.art/cozy-winter-coloring-pages/images/fox-sledding-coloring-page.webp</image:loc></image:image>
     <image:image><image:loc>https://cactuscraft.art/cozy-winter-coloring-pages/images/snowy-cottage-coloring-page.webp</image:loc></image:image>
     <image:image><image:loc>https://cactuscraft.art/cozy-winter-coloring-pages/images/cat-knitting-coloring-page.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://cactuscraft.art/cozy-spring-coloring-pages/</loc>
+    <image:image><image:loc>https://cactuscraft.art/cozy-spring-coloring-pages/images/cozy-spring-coloring-pages-cover.webp</image:loc></image:image>
+    <image:image><image:loc>https://cactuscraft.art/cozy-spring-coloring-pages/images/bunny-kite-coloring-page.webp</image:loc></image:image>
+    <image:image><image:loc>https://cactuscraft.art/cozy-spring-coloring-pages/images/bear-bicycle-coloring-page.webp</image:loc></image:image>
+    <image:image><image:loc>https://cactuscraft.art/cozy-spring-coloring-pages/images/bear-spring-picnic-coloring-page.webp</image:loc></image:image>
+    <image:image><image:loc>https://cactuscraft.art/cozy-spring-coloring-pages/images/spring-cottage-coloring-page.webp</image:loc></image:image>
+    <image:image><image:loc>https://cactuscraft.art/cozy-spring-coloring-pages/images/fox-butterflies-coloring-page.webp</image:loc></image:image>
   </url>
 </urlset>
