@@ -1,0 +1,24 @@
+name: tmp-cozy-spring
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Deploy Cozy Spring
+        run: |
+          set -euxo pipefail
+          curl -fL -o /tmp/deploy.zip "https://github.com/l784452981-tech/cactuscraft/releases/download/tmp-cozy-spring-20261228-1607/cozy-spring-deploy-2026-12-28.zip"
+          ls -l /tmp/deploy.zip
+          unzip -l /tmp/deploy.zip
+          unzip -o /tmp/deploy.zip -d .
+          python3 patch_site.py
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git status --short
+          git commit -m "Deploy Cozy Spring coloring pages"
+          git push origin HEAD:main
