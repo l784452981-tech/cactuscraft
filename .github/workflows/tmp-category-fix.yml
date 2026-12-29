@@ -1,0 +1,35 @@
+name: tmp-category-fix
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/tmp-category-fix.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  patch:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      TAG: tmp-cozy-lunar-category-fix-20261229-1728
+    steps:
+      - uses: actions/checkout@v4
+      - name: Unzip and run patch_site.py, then clean up and commit
+        run: |
+          set -euxo pipefail
+          mkdir -p /tmp/pkg /tmp/pkgx
+          gh release download "$TAG" --pattern '*.zip' --dir /tmp/pkg
+          unzip -o /tmp/pkg/*.zip -d /tmp/pkgx
+          find /tmp/pkgx -type f -print
+          cp -a /tmp/pkgx/. .
+          if [ -f patch_site.py ]; then SCRIPT=patch_site.py; else SCRIPT=$(find . -maxdepth 3 -name patch_site.py | head -n 1); fi
+          test -n "$SCRIPT"
+          python3 "$SCRIPT"
+          rm -f "$SCRIPT" patch_site.py .github/workflows/tmp-category-fix.yml
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -A
+          git status --short
+          git diff --cached --stat
+          if git diff --cached --quiet; then echo 'No changes'; else git commit -m 'Fix Cozy Lunar New Year category' && git push; fi
+          gh release delete "$TAG" --yes --cleanup-tag
