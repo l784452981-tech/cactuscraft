@@ -1,0 +1,35 @@
+name: tmp-homepage-transparent
+on:
+  push:
+    paths:
+      - '.github/workflows/tmp-homepage-transparent.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download fix and run patch_site.py
+        run: |
+          curl -fL -o /tmp/fix.zip "https://github.com/l784452981-tech/cactuscraft/releases/download/tmp-homepage-transparent-20261229-1759/cozy-lunar-homepage-transparent-fix.zip"
+          mkdir -p /tmp/fix
+          unzip -o /tmp/fix.zip -d /tmp/fix
+          find /tmp/fix -type f -print
+          SCRIPT=$(find /tmp/fix -name patch_site.py | head -n 1)
+          test -n "$SCRIPT"
+          cp "$SCRIPT" ./patch_site.py
+          python3 patch_site.py
+          rm -f ./patch_site.py
+      - name: Cleanup and commit
+        run: |
+          rm -f .github/workflows/tmp-homepage-transparent.yml
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git status --short
+          git diff --cached --stat
+          if git diff --cached --quiet; then echo "No changes"; exit 0; fi
+          git commit -m "Fix homepage Lunar card transparency"
+          git push
