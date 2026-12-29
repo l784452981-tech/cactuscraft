@@ -92,19 +92,6 @@
     <image:image><image:loc>https://cactuscraft.art/images/coloring-pages/popcorn-holding-3d-glasses-food-coloring-page.jpg</image:loc></image:image>
   </url>
   <url>
-    <loc>https://cactuscraft.art/desserts-coloring-pages/</loc>
-    <image:image><image:loc>https://cactuscraft.art/images/coloring-pages/cupcake-cherry-sprinkles-dessert-coloring-page.jpg</image:loc></image:image>
-    <image:image><image:loc>https://cactuscraft.art/images/coloring-pages/donut-bow-sprinkles-dessert-coloring-page.jpg</image:loc></image:image>
-    <image:image><image:loc>https://cactuscraft.art/images/coloring-pages/ice-cream-cone-swirl-dessert-coloring-page.jpg</image:loc></image:image>
-    <image:image><image:loc>https://cactuscraft.art/images/coloring-pages/strawberry-cake-slice-dessert-coloring-page.jpg</image:loc></image:image>
-    <image:image><image:loc>https://cactuscraft.art/images/coloring-pages/cookie-holding-glass-milk-dessert-coloring-page.jpg</image:loc></image:image>
-    <image:image><image:loc>https://cactuscraft.art/images/coloring-pages/macaron-character-flower-dessert-coloring-page.jpg</image:loc></image:image>
-    <image:image><image:loc>https://cactuscraft.art/images/coloring-pages/popsicle-sunglasses-on-head-dessert-coloring-page.jpg</image:loc></image:image>
-    <image:image><image:loc>https://cactuscraft.art/images/coloring-pages/milkshake-wafer-stick-whipped-cream-cherry-dessert-coloring-page.jpg</image:loc></image:image>
-    <image:image><image:loc>https://cactuscraft.art/images/coloring-pages/pudding-spoon-on-plate-dessert-coloring-page.jpg</image:loc></image:image>
-    <image:image><image:loc>https://cactuscraft.art/images/coloring-pages/muffin-chef-hat-dessert-coloring-page.jpg</image:loc></image:image>
-  </url>
-  <url>
     <loc>https://cactuscraft.art/flower-coloring-pages/</loc>
     <image:image><image:loc>https://cactuscraft.art/images/coloring-pages/smiling-sunflower-stem-leaves-flower-coloring-page.jpg</image:loc></image:image>
     <image:image><image:loc>https://cactuscraft.art/images/coloring-pages/three-tulips-bouquet-bow-flower-coloring-page.jpg</image:loc></image:image>
@@ -688,5 +675,14 @@
     <image:image><image:loc>https://cactuscraft.art/cozy-new-year-coloring-pages/images/new-year-bear-baking-cookies-coloring-page.webp</image:loc></image:image>
     <image:image><image:loc>https://cactuscraft.art/cozy-new-year-coloring-pages/images/new-year-fox-sparkler-coloring-page.webp</image:loc></image:image>
     <image:image><image:loc>https://cactuscraft.art/cozy-new-year-coloring-pages/images/new-year-animal-friends-sunrise-coloring-page.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://cactuscraft.art/cozy-lunar-new-year-coloring-pages/</loc>
+    <image:image><image:loc>https://cactuscraft.art/cozy-lunar-new-year-coloring-pages/images/cozy-lunar-new-year-coloring-pages-cover.webp</image:loc></image:image>
+    <image:image><image:loc>https://cactuscraft.art/cozy-lunar-new-year-coloring-pages/images/lunar-new-year-bunny-lantern-coloring-page.webp</image:loc></image:image>
+    <image:image><image:loc>https://cactuscraft.art/cozy-lunar-new-year-coloring-pages/images/lunar-new-year-bear-dumplings-coloring-page.webp</image:loc></image:image>
+    <image:image><image:loc>https://cactuscraft.art/cozy-lunar-new-year-coloring-pages/images/lunar-new-year-cat-red-envelope-coloring-page.webp</image:loc></image:image>
+    <image:image><image:loc>https://cactuscraft.art/cozy-lunar-new-year-coloring-pages/images/lunar-new-year-sheep-spring-coloring-page.webp</image:loc></image:image>
+    <image:image><image:loc>https://cactuscraft.art/cozy-lunar-new-year-coloring-pages/images/lunar-new-year-lion-dance-coloring-page.webp</image:loc></image:image>
   </url>
 </urlset>
