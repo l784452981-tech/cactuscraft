@@ -1,0 +1,46 @@
+name: tmp-ocean-related
+on:
+  push:
+    paths:
+      - '.github/workflows/tmp-ocean-related.yml'
+permissions:
+  contents: write
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Rotate Ocean card into Related sections
+        run: |
+          set -e
+          python3 - <<'PY'
+          import re, pathlib
+          def related(text):
+              m = re.search(r'<div class="related">(.*?)</div>', text, re.S)
+              assert m, 'related div not found'
+              return m
+          src = pathlib.Path('cozy-dinosaur-adventure-coloring-pages/index.html').read_text()
+          cards = re.findall(r'<a .*?</a>', related(src).group(1), re.S)
+          ocean = [c for c in cards if 'cozy-ocean-adventure-coloring-pages' in c]
+          assert ocean, 'ocean card not found in dinosaur related'
+          ocean = ocean[0]
+          print('Ocean card:', ocean)
+          for name in ['ocean-animals-coloring-pages/index.html', 'ocean-vol2-coloring-pages/index.html']:
+              p = pathlib.Path(name)
+              text = p.read_text()
+              m = related(text)
+              if 'cozy-ocean-adventure-coloring-pages' in m.group(1):
+                  print(name, 'already has ocean card')
+                  continue
+              tcards = re.findall(r'<a .*?</a>', m.group(1), re.S)
+              assert len(tcards) >= 1, name
+              new_related = m.group(0).replace(tcards[-1], ocean, 1)
+              p.write_text(text[:m.start()] + new_related + text[m.end():])
+              print(name, 'rotated in ocean card, replaced:', tcards[-1][:120])
+          PY
+          rm -f .github/workflows/tmp-ocean-related.yml
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Add Ocean Adventure card to ocean Related sections; remove temporary workflow"
+          git push
