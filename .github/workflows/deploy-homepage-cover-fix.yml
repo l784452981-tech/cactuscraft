@@ -16,16 +16,13 @@ jobs:
           from pathlib import Path
           p = Path('index.html')
           s = p.read_text()
-          repl = [
-            ('cozy-forest-post-office-coloring-pages/images/fox-delivers-letter-coloring-page.webp', 'cozy-forest-post-office-coloring-pages/images/fox-delivers-mail-half-color.webp'),
-            ('alt="Fox delivering a letter in the forest coloring page"', 'alt="Fox delivering mail half colored preview"'),
-            ('cozy-dinosaur-adventure-coloring-pages/images/dinosaur-adventure-coloring-pages-cover.webp', 'cozy-dinosaur-adventure-coloring-pages/images/cat-dinosaur-door-half-color.webp'),
-            ('alt="Dinosaur Adventure Coloring Pages cover"', 'alt="Cat opening dinosaur door half colored preview"'),
-          ]
-          for a, b in repl:
-              assert a in s, a
-              s = s.replace(a, b)
+          old = 'cozy-dinosaur-adventure-coloring-pages/images/dinosaur-adventure-coloring-pages-cover.webp'
+          new = 'cozy-dinosaur-adventure-coloring-pages/images/cat-dinosaur-door-half-color.webp'
+          assert old in s, old
+          s = s.replace(old, new)
+          assert 'cozy-forest-post-office-coloring-pages/images/fox-delivers-mail-half-color.webp' in s
           assert 'cozy-ocean-adventure-coloring-pages/images/ocean-friends-diving-half-color.webp' in s
+          assert new in s
           p.write_text(s)
           PY
           rm .github/workflows/deploy-homepage-cover-fix.yml
