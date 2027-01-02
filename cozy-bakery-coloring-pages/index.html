@@ -155,12 +155,12 @@ footer a{color:var(--green);text-decoration:none;font-weight:600}footer a:visite
 .related{grid-template-columns:repeat(2,1fr);gap:12px}.related span{font-size:13.5px}
 }
 
-/* swipe gallery test 2027-01-02: mobile only, layout/sizes/colors unchanged */
+/* loop gallery test 2027-01-02: mobile only, seamless circular, no cloned/indexable images, layout unchanged */
 @media(max-width:640px){
 .gallery.swipe-on figure img,.gallery.swipe-on .peek{display:none}
-.gtrack{display:flex;width:100%;box-sizing:border-box;touch-action:pan-y;will-change:transform;cursor:grab}
+.gtrack{position:relative;width:100%;aspect-ratio:15/14;box-sizing:border-box;touch-action:pan-y;cursor:grab}
 .gtrack:active{cursor:grabbing}
-.gslide{flex:0 0 70%;margin-right:-9%;}.gslide:first-child{margin-left:15%}transform-origin:50% 25%;will-change:transform,opacity;user-select:none;-webkit-user-select:none}
+.gslide{position:absolute;left:15%;top:0;width:70%;transform-origin:50% 25%;will-change:transform,opacity;user-select:none;-webkit-user-select:none}
 .gslide img{width:100%;display:block;pointer-events:none;-webkit-user-drag:none}
 }
 </style></head><body><main>
@@ -201,19 +201,19 @@ const PITCH=0.61; /* slide pitch as fraction of gallery width: 70% slide, scaled
 function W(){return g.clientWidth}
 function render(){
   if(!track)return;
-  track.style.transform='translate3d('+(-pos*PITCH*W())+'px,0,0)';
   slides.forEach((el,i)=>{
-    const d=Math.min(Math.abs(i-pos),1);
-    el.style.transform='scale('+(1-0.286*d)+')';
+    let rel=((i-pos)%5+5)%5; if(rel>2.5)rel-=5; /* circular offset in [-2.5,2.5) */
+    const d=Math.min(Math.abs(rel),1);
+    el.style.transform='translate3d('+(rel*PITCH*W())+'px,0,0) scale('+(1-0.286*d)+')';
     el.style.opacity=String(1-0.68*d);
     el.style.filter='saturate('+(1-0.6*d)+')';
     el.style.zIndex=String(10-Math.round(d*5));
+    el.style.visibility=Math.abs(rel)>1.6?'hidden':'visible';
   });
 }
-function settle(i,animate=true){
-  i=Math.max(0,Math.min(4,i));
-  const from=pos,to=i;
-  idx=i;
+function settle(to,animate=true){
+  const from=pos;
+  idx=((Math.round(to)%5)+5)%5;
   const b=btns[idx];
   main.src=b.dataset.src;main.alt=b.dataset.alt;
   cap.textContent=b.dataset.name+' · '+(idx+1)+' / 5';
@@ -248,7 +248,7 @@ function build(){
     if(Date.now()<suppressUntil){e.preventDefault();e.stopPropagation();return}
     const b=btns[idx];zi.src=b.dataset.src;zi.alt=b.dataset.alt;zoom.classList.add('open');
   });
-  if(dots)[...dots.children].forEach((d,i)=>{d.onclick=()=>settle(i)});
+  if(dots)[...dots.children].forEach((d,i)=>{d.onclick=()=>{let delta=((i-idx)%5+5)%5;if(delta>2)delta-=5;settle(Math.round(pos)+delta)}});
 }
 function teardown(){
   if(!track)return;
@@ -277,11 +277,7 @@ function onMove(e){
   const now=performance.now();
   drag.moves.push({t:now,x:e.clientX});
   drag.moves=drag.moves.filter(m=>now-m.t<120);
-  let eff=dx;
-  const atStart=idx===0&&dx>0,atEnd=idx===4&&dx<0;
-  if(atStart||atEnd)eff=dx*0.35; /* edge resistance */
-  pos=drag.startPos-eff/(PITCH*W());
-  pos=Math.max(-0.35,Math.min(4.35,pos));
+  pos=drag.startPos-dx/(PITCH*W()); /* unbounded: wraps seamlessly */
   render();
 }
 function velocity(){
@@ -293,13 +289,13 @@ function endDrag(commit){
   track.removeEventListener('pointermove',onMove);
   track.removeEventListener('pointerup',onUp);
   track.removeEventListener('pointercancel',onCancel);
-  const wasLocked=drag&&drag.locked,dx=drag?drag.dx:0,v=drag?velocity():0;
+  const wasLocked=drag&&drag.locked,dx=drag?drag.dx:0,v=drag?velocity():0,startPos=drag?drag.startPos:pos;
   drag=null;
   if(!wasLocked)return;
   suppressUntil=Date.now()+400;
-  let target=idx;
-  if(commit&&(dx<-W()*0.16||v<-0.35))target=idx+1;
-  else if(commit&&(dx>W()*0.16||v>0.35))target=idx-1;
+  let target=Math.round(startPos);
+  if(commit&&(dx<-W()*0.16||v<-0.35))target+=1;
+  else if(commit&&(dx>W()*0.16||v>0.35))target-=1;
   settle(target);
 }
 function onUp(e){if(drag&&e.pointerId===drag.id)endDrag(true)}
