@@ -1,0 +1,312 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Free Dinosaur Adventure Coloring Pages | CACTUSCRAFT</title>
+<script>
+/* Cactuscraft consent V4.1: GA4 loads only after explicit Accept. Default denied.
+   Withdraw -> re-Accept on the same page resumes GA (ga-disable cleared +
+   consent update) without reloading the script or repeating page_view. */
+window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
+gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',wait_for_update:500});
+(function(){
+var KEY='cactuscraft-consent',GA_ID='G-SMEY2T2NW1',loaded=false,active=false,lastDownload={};
+function choice(){try{return localStorage.getItem(KEY);}catch(e){return null;}}
+function save(v){try{localStorage.setItem(KEY,v);}catch(e){}}
+function grantGA(){
+ window['ga-disable-'+GA_ID]=false;
+ gtag('consent','update',{analytics_storage:'granted',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
+ active=true;
+ if(loaded)return;
+ loaded=true;
+ var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id='+GA_ID;document.head.appendChild(s);
+ gtag('js',new Date());
+ gtag('config',GA_ID,{allow_google_signals:false,allow_ad_personalization_signals:false});
+}
+function clearGACookies(){
+ document.cookie.split(';').forEach(function(c){var n=c.split('=')[0].trim();
+  if(n==='_ga'||n.indexOf('_ga_')===0||n==='_gid'||n==='_gat'){
+   var exp='=;expires=Thu, 01 Jan 1970 00:00:00 GMT;path=/';
+   document.cookie=n+exp;document.cookie=n+exp+';domain='+location.hostname;
+   document.cookie=n+exp+';domain=.'+location.hostname;}});
+}
+function stopGA(){
+ active=false;
+ window['ga-disable-'+GA_ID]=true;
+ gtag('consent','update',{analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
+ clearGACookies();
+}
+function banner(){
+ if(document.getElementById('cc-consent'))return;
+ var d=document.createElement('div');d.id='cc-consent';d.setAttribute('role','dialog');
+ d.setAttribute('aria-label','Cookie consent');
+ d.style.cssText='position:fixed;left:12px;right:12px;bottom:12px;z-index:9999;max-width:640px;margin:0 auto;background:#fff;color:#234638;border:1px solid #cfd8d2;border-radius:14px;box-shadow:0 8px 30px rgba(0,0,0,.18);padding:16px 18px;font-family:inherit;font-size:15px;line-height:1.5';
+ var btn='flex:1;min-width:130px;min-height:44px;border:1px solid #234638;border-radius:10px;background:#234638;color:#fff;font-size:15px;cursor:pointer';
+ d.innerHTML='<p style="margin:0 0 12px">We use Google Analytics cookies only if you accept, to understand which free printables families use. No analytics cookies are set before you choose, and downloads work either way. See our <a href="/privacy-policy/" style="color:#234638;text-decoration:underline">Privacy Policy</a>.</p>'
+ +'<div style="display:flex;gap:10px;flex-wrap:wrap">'
+ +'<button id="cc-accept" type="button" style="'+btn+'">Accept</button>'
+ +'<button id="cc-reject" type="button" style="'+btn+'">Reject</button></div>';
+ document.body.appendChild(d);
+ document.getElementById('cc-accept').addEventListener('click',function(){save('granted');d.remove();grantGA();});
+ document.getElementById('cc-reject').addEventListener('click',function(){save('denied');d.remove();stopGA();});
+}
+document.addEventListener('DOMContentLoaded',function(){
+ document.querySelectorAll('[data-cookie-settings]').forEach(function(a){
+  a.addEventListener('click',function(e){e.preventDefault();banner();});});
+ if(choice()==='granted')grantGA();
+ else if(choice()!=='denied')banner();
+});
+document.addEventListener('click',function(e){
+ if(choice()!=='granted'||!loaded||!active||window['ga-disable-'+GA_ID])return;
+ var a=e.target.closest('a[href]');if(!a||e.__ccDownloadTracked)return;
+ var href=a.getAttribute('href')||'',url;
+ try{url=new URL(href,location.href);}catch(err){return;}
+ var path=url.pathname.toLowerCase();
+ var isDownload=(url.hostname==='drive.google.com'&&path.indexOf('/file/')===0)||path.indexOf('/pdfs/')!==-1||/\.pdf$/.test(path);
+ if(!isDownload)return;
+ e.__ccDownloadTracked=true;
+ var now=Date.now();
+ if(lastDownload[a.href]&&now-lastDownload[a.href]<1500)return;
+ lastDownload[a.href]=now;
+ var pack=a.getAttribute('data-pack-name')||'';
+ if(!pack){var card=a.closest('.card');var title=card?card.querySelector('h2'):document.getElementById('modalTitle');var h1=document.querySelector('h1');pack=title?title.textContent.trim():(h1?h1.textContent.trim().replace(/^Free\s+/,'').replace(/\s+Coloring Pages$/,''):document.title);}
+ gtag('event','download_click',{pack_name:pack,link_url:a.href,link_text:a.textContent.trim(),transport_type:'beacon'});
+});
+})();
+</script>
+<meta name="description" content="Print 5 free Dinosaur Adventure coloring pages for kids ages 5–8. Download the A4 or US Letter PDF — no sign-up required.">
+<link rel="canonical" href="https://cactuscraft.art/cozy-dinosaur-adventure-coloring-pages/">
+<style>
+:root{--green:#234638;--btn:#365B49;--bg:#FAF9F6;--gray:#686B65;--line:#DEDBD3}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--green);font-family:Nunito,system-ui,sans-serif}
+main{max-width:980px;margin:auto;padding:28px 24px 56px}
+header{display:flex;justify-content:space-between;border-bottom:2px solid var(--green);padding-bottom:14px;font-size:13px;letter-spacing:.08em}
+.hero{display:grid;grid-template-columns:1fr 1.15fr;gap:56px;margin-top:36px;align-items:start}
+.copy{padding-top:64px}h1{font-family:Georgia,'Times New Roman',serif;font-size:clamp(40px,6vw,64px);line-height:.98;margin:0 0 16px}h1 span{display:block;margin-top:.08em;font-size:.52em;font-style:italic;font-weight:500;letter-spacing:.01em}
+.rule{width:72px;border-top:3px solid var(--green);margin:24px 0}.lede{color:var(--gray);font-size:19px;line-height:1.55}
+.attrs{color:var(--gray);font-size:13px;letter-spacing:.06em;margin:14px 0 0}.meta{font-weight:700;margin-top:36px}.note{color:var(--gray)}
+.btns{display:grid;gap:12px;max-width:280px;margin-top:28px}.btns a{height:52px;font-size:15px;font-weight:600;display:flex;align-items:center;justify-content:center;gap:8px;border:1px solid var(--btn);border-radius:8px;color:var(--btn);text-decoration:none;background:transparent}.btns svg{width:16px;height:16px;flex:none}
+.btns a:first-child{background:var(--btn);color:#fff}
+figure{margin:0}img{display:block;width:100%;height:auto}
+figcaption{color:var(--gray);font-size:14px;margin-top:7px}
+.thumbs{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-top:18px}
+.thumbs button{border:0;background:none;padding:0;cursor:pointer;min-height:44px}
+.thumbs button[aria-current="true"] img{outline:1.5px solid var(--green);outline-offset:0;border-radius:8px}
+.preview{border-top:1px solid var(--line);margin-top:52px;padding-top:24px}
+.preview h2{font-family:Georgia,serif;font-weight:600}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.grid img{aspect-ratio:746/991;object-fit:cover;object-position:center}
+@media(max-width:640px){
+main{padding:20px 20px 44px}header{padding-bottom:10px;font-size:12px}
+.hero{display:flex;flex-direction:column;gap:0;margin-top:20px}.copy{display:contents}
+h1{order:1;font-size:32px;line-height:1.12;margin:0}h1 br{display:none}
+.rule{display:none}.attrs{order:2;margin-left:20px;margin-right:20px}.lede{order:3;font-size:14px;line-height:1.45;margin:10px 0 0}.lede br{display:none}
+.gallery{order:4;width:min(100%,340px);margin:20px auto 0}.gallery figure img{width:80%;margin:0 auto}
+.gallery figcaption{text-align:center;font-size:12px;margin-top:8px}
+.thumbs{gap:7px;margin-top:10px}
+.thumbs button[aria-current="true"] img{outline:1.5px solid var(--green);outline-offset:0;border-radius:6px}
+.meta{order:5;text-align:center;font-size:13.5px;margin:20px 0 0}.note{order:6;text-align:center;font-size:12px;margin:3px 0 0}
+.btns{order:7;grid-template-columns:1fr 1fr;gap:10px;max-width:none;margin-top:12px}
+.btns a{height:48px;font-size:12.5px;white-space:nowrap;font-weight:600;padding:0 6px;text-align:center}
+.preview{margin-top:36px;padding-top:18px}.preview h2{font-size:19px;margin:0 0 14px}
+.grid{grid-template-columns:repeat(2,1fr);gap:14px 12px}.grid figure:last-child{grid-column:1/-1;width:calc(50% - 6px);justify-self:center}
+.grid figcaption{text-align:center;font-size:13px;margin-top:7px}
+}
+.peek,.dots{display:none}
+
+@media(max-width:640px){
+main{padding:20px 0 44px}header{margin:0 20px}
+h1,.lede{margin-left:20px;margin-right:20px}
+.gallery{order:4;position:relative;width:100%;margin:24px 0 0;overflow:hidden;touch-action:pan-y}
+.gallery figure{position:relative;z-index:2}
+.gallery figure img{width:70%;margin:0 auto}
+h1{font-weight:700}
+.peek{display:block;position:absolute;top:6%;width:50%;z-index:1;opacity:.32;filter:saturate(.4)}
+#peekL{left:-36%}#peekR{right:-36%}
+.gallery figcaption{text-align:center;font-family:Georgia,serif;font-size:14px;color:var(--green);margin-top:14px}
+.thumbs{display:none}
+.dots{display:flex;justify-content:center;gap:2px;margin-top:2px}
+.dots button{width:44px;height:44px;border:0;background:none;cursor:pointer;display:grid;place-items:center;padding:0}
+.dots button::after{content:'';width:7px;height:7px;border-radius:50%;background:#C9C4B8}
+.dots button[aria-current="true"]::after{background:var(--green);width:9px;height:9px}
+.meta{margin-top:8px}.meta,.note{margin-left:20px;margin-right:20px}.btns{margin-left:20px;margin-right:20px}
+.preview{margin-left:20px;margin-right:20px}footer{margin-left:20px;margin-right:20px}
+.peek{border:0;outline:none;background:transparent}.grid{gap:12px 12px}.grid figcaption{margin-top:7px}
+}
+.zoom{position:fixed;inset:0;background:rgba(250,249,246,.96);display:none;place-items:center;z-index:50;padding:20px}.zoom.open{display:grid}.zoom img{max-height:92vh;width:auto;max-width:94vw;cursor:zoom-out}#main{cursor:zoom-in}h1.long{font-size:clamp(34px,4.6vw,50px);line-height:1.04;text-wrap:balance;overflow-wrap:break-word}@media(max-width:640px){h1.long{font-size:27px;line-height:1.15}}
+/* final round: bottom unity + preview centering (master gallery/title/buttons unchanged) */
+a{color:var(--green)}a:visited{color:var(--green)}header nav a{color:var(--green);text-decoration:none;font-weight:600}
+.grid{grid-template-columns:repeat(6,1fr)}
+.grid figure{grid-column:span 2}
+.grid figure:nth-child(4){grid-column:2/span 2}
+.grid figure:nth-child(5){grid-column:4/span 2}
+.about h2{font-size:26px;margin:34px 0 10px;letter-spacing:.01em}
+.about h2:first-child{margin-top:0}
+.about p{color:var(--gray);line-height:1.7;font-size:16px;max-width:760px;margin:0 0 6px}
+.related{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:16px}
+.related a{display:block;text-decoration:none;color:var(--green);background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 10px 12px;text-align:center}
+.related a:visited{color:var(--green)}
+.related img{border-radius:8px;aspect-ratio:3/4;object-fit:cover}
+.related span{display:block;margin-top:10px;font-family:Georgia,serif;font-size:15px;line-height:1.3}
+footer a{color:var(--green);text-decoration:none;font-weight:600}footer a:visited{color:var(--green)}
+@media(max-width:640px){
+.grid{grid-template-columns:repeat(2,1fr)}
+.grid figure{grid-column:auto}
+.grid figure:nth-child(4){grid-column:auto}
+.grid figure:nth-child(5){grid-column:1/-1;width:calc(50% - 6px);justify-self:center}
+.about h2{font-size:20px;margin:26px 0 8px}.about p{font-size:14.5px;line-height:1.65}
+.related{grid-template-columns:repeat(2,1fr);gap:12px}.related span{font-size:13.5px}
+}
+
+/* loop gallery test 2027-01-02: mobile only, seamless circular, no cloned/indexable images, layout unchanged */
+@media(max-width:640px){
+.gallery.swipe-on figure img,.gallery.swipe-on .peek{display:none}
+.gtrack{position:relative;width:100%;aspect-ratio:15/14;box-sizing:border-box;touch-action:pan-y;cursor:grab}
+.gtrack:active{cursor:grabbing}
+.gslide{position:absolute;left:15%;top:0;width:70%;transform-origin:50% 25%;will-change:transform,opacity;user-select:none;-webkit-user-select:none}
+.gslide img{width:100%;display:block;pointer-events:none;-webkit-user-drag:none}
+}
+</style></head><body><main>
+<header><a href="https://cactuscraft.art/" style="color:inherit;text-decoration:none"><strong>CACTUSCRAFT</strong></a><nav><a href="https://cactuscraft.art/">Home</a></nav></header>
+<section class="hero"><div class="copy">
+<h1 class="long">Dinosaur Adventure<br><span>Coloring Pages</span></h1>
+<p class="attrs">Ages 5–8</p><p class="lede">Five printable stories <br>with friendly dinosaurs.</p>
+<p class="meta">5 coloring pages · Free PDF</p><p class="note">No sign-up required</p>
+<div class="btns"><a href="https://cactuscraft.art/cozy-dinosaur-adventure-coloring-pages/Dinosaur-Adventure-A4.pdf" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M4 21h16"/></svg>Download A4</a>
+<a href="https://cactuscraft.art/cozy-dinosaur-adventure-coloring-pages/Dinosaur-Adventure-US-Letter.pdf" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M4 21h16"/></svg>Download US Letter</a></div></div>
+<div class="gallery"><img id="peekL" class="peek" aria-hidden="true" alt="" loading="lazy"><img id="peekR" class="peek" aria-hidden="true" alt="" loading="lazy"><figure><img id="main" width="800" height="1067" src="images/cat-dinosaur-door-half-color.webp" alt="Cute cat dinosaur door coloring page, half colored" fetchpriority="high">
+<figcaption id="cap">Cat Dinosaur Door · 1 / 5</figcaption></figure><div id="dots" class="dots" role="tablist" aria-label="Coloring pages"></div>
+<div class="thumbs" id="thumbs"><button aria-label="Show Cat Dinosaur Door" aria-current="true" data-name="Cat Dinosaur Door" data-src="images/cat-dinosaur-door-half-color.webp" data-alt="Cute cat dinosaur door coloring page, half colored"><img src="images/cat-dinosaur-door-half-color.webp" alt="Cute cat dinosaur door coloring page, half colored" loading="lazy" width="800" height="1067"></button><button aria-label="Show Bunny Meets Triceratops" aria-current="false" data-name="Bunny Meets Triceratops" data-src="images/bunny-meets-triceratops-half-color.webp" data-alt="Cute bunny meets triceratops coloring page, half colored"><img src="images/bunny-meets-triceratops-half-color.webp" alt="Cute bunny meets triceratops coloring page, half colored" loading="lazy" width="800" height="1067"></button><button aria-label="Show Bear Dinosaur Ride" aria-current="false" data-name="Bear Dinosaur Ride" data-src="images/bear-dinosaur-ride-half-color.webp" data-alt="Cute bear dinosaur ride coloring page, half colored"><img src="images/bear-dinosaur-ride-half-color.webp" alt="Cute bear dinosaur ride coloring page, half colored" loading="lazy" width="800" height="1067"></button><button aria-label="Show Fox Fossil Discovery" aria-current="false" data-name="Fox Fossil Discovery" data-src="images/fox-fossil-discovery-half-color.webp" data-alt="Cute fox fossil discovery coloring page, half colored"><img src="images/fox-fossil-discovery-half-color.webp" alt="Cute fox fossil discovery coloring page, half colored" loading="lazy" width="800" height="1067"></button><button aria-label="Show Sheep Pterosaur Flight" aria-current="false" data-name="Sheep Pterosaur Flight" data-src="images/sheep-pterosaur-flight-half-color.webp" data-alt="Cute sheep pterosaur flight coloring page, half colored"><img src="images/sheep-pterosaur-flight-half-color.webp" alt="Cute sheep pterosaur flight coloring page, half colored" loading="lazy" width="800" height="1067"></button></div></div></section>
+<section class="preview"><h2>Preview All 5 Pages</h2><div class="grid"><figure><img src="images/cat-dinosaur-door-coloring-page.webp" alt="Cute cat dinosaur door coloring page" loading="lazy" width="800" height="1067"><figcaption>Cat Dinosaur Door</figcaption></figure><figure><img src="images/bunny-meets-triceratops-coloring-page.webp" alt="Cute bunny meets triceratops coloring page" loading="lazy" width="800" height="1067"><figcaption>Bunny Meets Triceratops</figcaption></figure><figure><img src="images/bear-dinosaur-ride-coloring-page.webp" alt="Cute bear dinosaur ride coloring page" loading="lazy" width="800" height="1067"><figcaption>Bear Dinosaur Ride</figcaption></figure><figure><img src="images/fox-fossil-discovery-coloring-page.webp" alt="Cute fox fossil discovery coloring page" loading="lazy" width="800" height="1067"><figcaption>Fox Fossil Discovery</figcaption></figure><figure><img src="images/sheep-pterosaur-flight-coloring-page.webp" alt="Cute sheep pterosaur flight coloring page" loading="lazy" width="800" height="1067"><figcaption>Sheep Pterosaur Flight</figcaption></figure></div></section>
+<section class="preview about"><h2>About This Pack</h2><p>Join cute animal friends on a dinosaur adventure: a cat at a dinosaur door, a bunny meeting a triceratops, a bear riding a dinosaur, a fox discovering a fossil and a sheep flying with a pterosaur.</p>
+<h2>What's Included</h2><p>5 black-and-white coloring pages in A4 and US Letter PDF formats. Print at actual size on A4, or fit to page on US Letter.</p>
+<h2>You May Also Like</h2><div class="related"><a href="https://cactuscraft.art/cozy-bakery-coloring-pages/"><img src="../cozy-bakery-coloring-pages/images/kitten-decorating-cake-half-color.webp" alt="Cozy Bakery coloring pages cover, half colored" loading="lazy" width="800" height="1067"><span>Cozy Bakery</span></a><a href="https://cactuscraft.art/cozy-new-year-coloring-pages/"><img src="../cozy-new-year-coloring-pages/images/animal-friends-sunrise-half-color.webp" alt="Cozy New Year coloring pages cover, half colored" loading="lazy" width="800" height="1067"><span>Cozy New Year</span></a><a href="https://cactuscraft.art/cozy-garden-coloring-pages/"><img src="../cozy-garden-coloring-pages/images/kitten-garden-swing-half-color.webp" alt="Cozy Garden coloring pages cover, half colored" loading="lazy" width="800" height="1067"><span>Cozy Garden</span></a><a href="https://cactuscraft.art/cozy-ocean-adventure-coloring-pages/"><img src="../cozy-ocean-adventure-coloring-pages/images/ocean-friends-diving-half-color.webp" alt="Ocean Adventure coloring pages, half colored" loading="lazy" width="800" height="1067"><span>Ocean Adventure</span></a></div></section>
+<footer style="border-top:1px solid var(--line);margin-top:40px;padding-top:18px;color:var(--gray);font-size:13px;text-align:center"><a href="https://cactuscraft.art/about/">About</a> · <a href="https://cactuscraft.art/contact/">Contact</a> · <a href="https://cactuscraft.art/privacy-policy/">Privacy Policy</a> · <a href="https://cactuscraft.art/terms/">Terms</a> · <a href="https://cactuscraft.art/coloring-guide/">Coloring Guide</a><br>Cactuscraft by Cactuscat</footer></main><div class="zoom" id="zoom" role="dialog" aria-label="Enlarged coloring page"><img id="zoomImg" alt=""></div><script>
+const main=document.getElementById('main'),cap=document.getElementById('cap'),btns=[...document.querySelectorAll('#thumbs button')];
+let idx=0;const dots=document.getElementById('dots');
+btns.forEach((b,i)=>{const d=document.createElement('button');d.setAttribute('aria-label','Show '+b.dataset.name);d.onclick=()=>show(i);dots&&dots.appendChild(d)});
+function show(i){idx=(i+5)%5;const b=btns[idx];main.src=b.dataset.src;main.alt=b.dataset.alt;cap.textContent=b.dataset.name+' · '+(idx+1)+' / 5';
+btns.forEach((x,j)=>x.setAttribute('aria-current',j==idx));
+if(dots)[...dots.children].forEach((d,j)=>d.setAttribute('aria-current',j==idx));
+const L=document.getElementById('peekL'),R=document.getElementById('peekR');
+if(L)L.src=btns[(idx+4)%5].dataset.src;if(R)R.src=btns[(idx+1)%5].dataset.src;}
+btns.forEach((b,i)=>b.onclick=()=>show(i));
+show(0);
+/* --- Mobile swipe gallery (test): finger-follow, snap 300ms, rebound, dots animate.
+   Desktop path above is untouched. Sizes/spacing/colors match locked A5.2:
+   main 70% centered, neighbours scaled to 50% width, opacity .32, saturate(.4). --- */
+(function(){
+const g=document.querySelector('.gallery');
+const mq=window.matchMedia('(max-width:640px)');
+const rm=window.matchMedia('(prefers-reduced-motion: reduce)');
+let track=null,slides=[],pos=0,anim=null,drag=null,suppressUntil=0;
+const PITCH=0.61; /* slide pitch as fraction of gallery width: 70% slide, scaled neighbour spans 86%-136% like locked peek */
+function W(){return g.clientWidth}
+function render(){
+  if(!track)return;
+  slides.forEach((el,i)=>{
+    let rel=((i-pos)%5+5)%5; if(rel>2.5)rel-=5; /* circular offset in [-2.5,2.5) */
+    const d=Math.min(Math.abs(rel),1);
+    el.style.transform='translate3d('+(rel*PITCH*W())+'px,0,0) scale('+(1-0.286*d)+')';
+    el.style.opacity=String(1-0.68*d);
+    el.style.filter='saturate('+(1-0.6*d)+')';
+    el.style.zIndex=String(10-Math.round(d*5));
+    el.style.visibility=Math.abs(rel)>1.6?'hidden':'visible';
+  });
+}
+function settle(to,animate=true){
+  const from=pos;
+  idx=((Math.round(to)%5)+5)%5;
+  const b=btns[idx];
+  main.src=b.dataset.src;main.alt=b.dataset.alt;
+  cap.textContent=b.dataset.name+' · '+(idx+1)+' / 5';
+  btns.forEach((x,j)=>x.setAttribute('aria-current',j==idx));
+  if(dots)[...dots.children].forEach((d,j)=>d.setAttribute('aria-current',j==idx));
+  const L=document.getElementById('peekL'),R=document.getElementById('peekR');
+  if(L)L.src=btns[(idx+4)%5].dataset.src;if(R)R.src=btns[(idx+1)%5].dataset.src;
+  if(anim)cancelAnimationFrame(anim);
+  if(!animate||rm.matches||Math.abs(to-from)<0.001){pos=to;render();return}
+  const dur=300,t0=performance.now();
+  const step=t=>{
+    const k=Math.min((t-t0)/dur,1),e=1-Math.pow(1-k,3);
+    pos=from+(to-from)*e;render();
+    if(k<1)anim=requestAnimationFrame(step);else{pos=to;render();anim=null}
+  };
+  anim=requestAnimationFrame(step);
+}
+function build(){
+  if(track)return;
+  track=document.createElement('div');track.className='gtrack';track.setAttribute('aria-hidden','false');
+  slides=btns.map(b=>{
+    const d=document.createElement('div');d.className='gslide';
+    const im=document.createElement('img');
+    im.src=b.dataset.src;im.alt=b.dataset.alt;im.width=800;im.height=1067;im.draggable=false;
+    d.appendChild(im);track.appendChild(d);return d;
+  });
+  g.insertBefore(track,g.querySelector('figure'));
+  g.classList.add('swipe-on');
+  pos=idx;render();
+  track.addEventListener('pointerdown',onDown);
+  track.addEventListener('click',e=>{
+    if(Date.now()<suppressUntil){e.preventDefault();e.stopPropagation();return}
+    const b=btns[idx];zi.src=b.dataset.src;zi.alt=b.dataset.alt;zoom.classList.add('open');
+  });
+  if(dots)[...dots.children].forEach((d,i)=>{d.onclick=()=>{let delta=((i-idx)%5+5)%5;if(delta>2)delta-=5;settle(Math.round(pos)+delta)}});
+}
+function teardown(){
+  if(!track)return;
+  track.remove();track=null;slides=[];g.classList.remove('swipe-on');
+  if(dots)[...dots.children].forEach((d,i)=>{d.onclick=()=>show(i)});
+  show(idx);
+}
+function onDown(e){
+  if(drag)return;
+  if(anim){cancelAnimationFrame(anim);anim=null}
+  drag={id:e.pointerId,x0:e.clientX,y0:e.clientY,dx:0,locked:false,moves:[{t:performance.now(),x:e.clientX}],startPos:pos};
+  track.setPointerCapture(e.pointerId);
+  track.addEventListener('pointermove',onMove);
+  track.addEventListener('pointerup',onUp);
+  track.addEventListener('pointercancel',onCancel);
+}
+function onMove(e){
+  if(!drag||e.pointerId!==drag.id)return;
+  const dx=e.clientX-drag.x0,dy=e.clientY-drag.y0;
+  if(!drag.locked){
+    if(Math.abs(dx)<6&&Math.abs(dy)<6)return;
+    if(Math.abs(dy)>Math.abs(dx)){endDrag(false);return} /* vertical: let page scroll (touch-action:pan-y) */
+    drag.locked=true;
+  }
+  drag.dx=dx;
+  const now=performance.now();
+  drag.moves.push({t:now,x:e.clientX});
+  drag.moves=drag.moves.filter(m=>now-m.t<120);
+  pos=drag.startPos-dx/(PITCH*W()); /* unbounded: wraps seamlessly */
+  render();
+}
+function velocity(){
+  const m=drag.moves;if(m.length<2)return 0;
+  const a=m[0],b=m[m.length-1],dt=b.t-a.t;
+  return dt>0?(b.x-a.x)/dt:0; /* px per ms */
+}
+function endDrag(commit){
+  track.removeEventListener('pointermove',onMove);
+  track.removeEventListener('pointerup',onUp);
+  track.removeEventListener('pointercancel',onCancel);
+  const wasLocked=drag&&drag.locked,dx=drag?drag.dx:0,v=drag?velocity():0,startPos=drag?drag.startPos:pos;
+  drag=null;
+  if(!wasLocked)return;
+  suppressUntil=Date.now()+400;
+  let target=Math.round(startPos);
+  if(commit&&(dx<-W()*0.16||v<-0.35))target+=1;
+  else if(commit&&(dx>W()*0.16||v>0.35))target-=1;
+  settle(target);
+}
+function onUp(e){if(drag&&e.pointerId===drag.id)endDrag(true)}
+function onCancel(e){if(drag&&e.pointerId===drag.id)endDrag(false)}
+function sync(){if(mq.matches)build();else teardown()}
+mq.addEventListener?mq.addEventListener('change',sync):mq.addListener(sync);
+window.addEventListener('resize',()=>{if(track)render()});
+sync();
+})();
+const zoom=document.getElementById('zoom'),zi=document.getElementById('zoomImg');
+main.onclick=()=>{zi.src=main.src;zi.alt=main.alt;zoom.classList.add('open')};
+zoom.onclick=()=>zoom.classList.remove('open');
+document.addEventListener('keydown',e=>{if(e.key==='Escape')zoom.classList.remove('open')});
+</script></body></html>
